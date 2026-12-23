@@ -62,6 +62,8 @@ services:
       LOG_LEVEL: INFO
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend:/data
+    networks:
+      - tipi_main_network
     expose:
       - "9090"
 
@@ -84,6 +86,8 @@ services:
       LOG_LEVEL: INFO
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-intelligence:/data
+    networks:
+      - tipi_main_network
     expose: ["9090"]
 
   label-studio-ml-code:
@@ -97,6 +101,8 @@ services:
       OPENAI_MODEL: rassy-code
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-code:/data
+    networks:
+      - tipi_main_network
     expose: ["9090"]
 
   label-studio-ml-fast:
@@ -110,6 +116,8 @@ services:
       OPENAI_MODEL: rassy-fast
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-fast:/data
+    networks:
+      - tipi_main_network
     expose: ["9090"]
 
   label-studio-ml-work:
@@ -123,6 +131,8 @@ services:
       OPENAI_MODEL: rassy-work
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-work:/data
+    networks:
+      - tipi_main_network
     expose: ["9090"]
 
   label-studio-ml-auto:
@@ -136,7 +146,14 @@ services:
       OPENAI_MODEL: rassy-auto
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-auto:/data
+    networks:
+      - tipi_main_network
     expose: ["9090"]
 
 x-runtipi:
   schema_version: 2
+
+networks:
+  tipi_main_network:
+    external: true
+    name: runtipi_tipi_main_network
