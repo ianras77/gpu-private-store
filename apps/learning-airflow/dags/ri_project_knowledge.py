@@ -19,7 +19,7 @@ from typing import Any
 
 import requests
 import wandb
-from airflow.decorators import dag, task
+from airflow.sdk import dag, task
 
 
 PROJECT_ROOT = Path("/opt/airflow/ri-project")
@@ -524,3 +524,7 @@ def ri_project_knowledge_model_sweep():
         }
 
     query_and_compare_models()
+
+
+ri_project_knowledge_sync()
+ri_project_knowledge_model_sweep()
