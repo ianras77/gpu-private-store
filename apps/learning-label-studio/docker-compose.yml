@@ -63,7 +63,7 @@ services:
       LOG_LEVEL: INFO
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend:/data
-      - ./ml-backend/model.py:/app/model.py:ro
+      - ${ROOT_FOLDER_HOST:-/data/runtipi}/apps/gpu-private-store/learning-label-studio/ml-backend/model.py:/app/model.py:ro
     networks:
       - tipi_main_network
     expose:
@@ -89,7 +89,7 @@ services:
       LOG_LEVEL: INFO
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-intelligence:/data
-      - ./ml-backend/model.py:/app/model.py:ro
+      - ${ROOT_FOLDER_HOST:-/data/runtipi}/apps/gpu-private-store/learning-label-studio/ml-backend/model.py:/app/model.py:ro
     networks:
       - tipi_main_network
     expose: ["9090"]
@@ -105,7 +105,7 @@ services:
       OPENAI_MODEL: rassy-code
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-code:/data
-      - ./ml-backend/model.py:/app/model.py:ro
+      - ${ROOT_FOLDER_HOST:-/data/runtipi}/apps/gpu-private-store/learning-label-studio/ml-backend/model.py:/app/model.py:ro
     networks:
       - tipi_main_network
     expose: ["9090"]
@@ -121,7 +121,7 @@ services:
       OPENAI_MODEL: rassy-fast
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-fast:/data
-      - ./ml-backend/model.py:/app/model.py:ro
+      - ${ROOT_FOLDER_HOST:-/data/runtipi}/apps/gpu-private-store/learning-label-studio/ml-backend/model.py:/app/model.py:ro
     networks:
       - tipi_main_network
     expose: ["9090"]
@@ -137,7 +137,7 @@ services:
       OPENAI_MODEL: rassy-work
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-work:/data
-      - ./ml-backend/model.py:/app/model.py:ro
+      - ${ROOT_FOLDER_HOST:-/data/runtipi}/apps/gpu-private-store/learning-label-studio/ml-backend/model.py:/app/model.py:ro
     networks:
       - tipi_main_network
     expose: ["9090"]
@@ -153,7 +153,7 @@ services:
       OPENAI_MODEL: rassy-auto
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-auto:/data
-      - ./ml-backend/model.py:/app/model.py:ro
+      - ${ROOT_FOLDER_HOST:-/data/runtipi}/apps/gpu-private-store/learning-label-studio/ml-backend/model.py:/app/model.py:ro
     networks:
       - tipi_main_network
     expose: ["9090"]
