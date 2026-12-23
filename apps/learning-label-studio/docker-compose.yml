@@ -44,10 +44,7 @@ services:
       internal_port: 8080
 
   label-studio-ml:
-    image: learning-label-studio-ml-backend:1.23.2-ri1
-    build:
-      context: ./ml-backend
-      dockerfile: Dockerfile
+    image: heartexlabs/label-studio-ml-backend:llm-master@sha256:a11941d9d0813f34ec9f849518f7c5d0ead38004c35f3bb74cfc2dcf73211f15
     init: true
     restart: unless-stopped
     depends_on:
@@ -66,16 +63,14 @@ services:
       LOG_LEVEL: INFO
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend:/data
+      - ./ml-backend/model.py:/app/model.py:ro
     networks:
       - tipi_main_network
     expose:
       - "9090"
 
   label-studio-ml-intelligence:
-    image: learning-label-studio-ml-backend:1.23.2-ri1
-    build:
-      context: ./ml-backend
-      dockerfile: Dockerfile
+    image: heartexlabs/label-studio-ml-backend:llm-master@sha256:a11941d9d0813f34ec9f849518f7c5d0ead38004c35f3bb74cfc2dcf73211f15
     init: true
     restart: unless-stopped
     depends_on:
@@ -94,15 +89,13 @@ services:
       LOG_LEVEL: INFO
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-intelligence:/data
+      - ./ml-backend/model.py:/app/model.py:ro
     networks:
       - tipi_main_network
     expose: ["9090"]
 
   label-studio-ml-code:
-    image: learning-label-studio-ml-backend:1.23.2-ri1
-    build:
-      context: ./ml-backend
-      dockerfile: Dockerfile
+    image: heartexlabs/label-studio-ml-backend:llm-master@sha256:a11941d9d0813f34ec9f849518f7c5d0ead38004c35f3bb74cfc2dcf73211f15
     init: true
     restart: unless-stopped
     depends_on:
@@ -112,15 +105,13 @@ services:
       OPENAI_MODEL: rassy-code
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-code:/data
+      - ./ml-backend/model.py:/app/model.py:ro
     networks:
       - tipi_main_network
     expose: ["9090"]
 
   label-studio-ml-fast:
-    image: learning-label-studio-ml-backend:1.23.2-ri1
-    build:
-      context: ./ml-backend
-      dockerfile: Dockerfile
+    image: heartexlabs/label-studio-ml-backend:llm-master@sha256:a11941d9d0813f34ec9f849518f7c5d0ead38004c35f3bb74cfc2dcf73211f15
     init: true
     restart: unless-stopped
     depends_on:
@@ -130,15 +121,13 @@ services:
       OPENAI_MODEL: rassy-fast
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-fast:/data
+      - ./ml-backend/model.py:/app/model.py:ro
     networks:
       - tipi_main_network
     expose: ["9090"]
 
   label-studio-ml-work:
-    image: learning-label-studio-ml-backend:1.23.2-ri1
-    build:
-      context: ./ml-backend
-      dockerfile: Dockerfile
+    image: heartexlabs/label-studio-ml-backend:llm-master@sha256:a11941d9d0813f34ec9f849518f7c5d0ead38004c35f3bb74cfc2dcf73211f15
     init: true
     restart: unless-stopped
     depends_on:
@@ -148,15 +137,13 @@ services:
       OPENAI_MODEL: rassy-work
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-work:/data
+      - ./ml-backend/model.py:/app/model.py:ro
     networks:
       - tipi_main_network
     expose: ["9090"]
 
   label-studio-ml-auto:
-    image: learning-label-studio-ml-backend:1.23.2-ri1
-    build:
-      context: ./ml-backend
-      dockerfile: Dockerfile
+    image: heartexlabs/label-studio-ml-backend:llm-master@sha256:a11941d9d0813f34ec9f849518f7c5d0ead38004c35f3bb74cfc2dcf73211f15
     init: true
     restart: unless-stopped
     depends_on:
@@ -166,6 +153,7 @@ services:
       OPENAI_MODEL: rassy-auto
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-auto:/data
+      - ./ml-backend/model.py:/app/model.py:ro
     networks:
       - tipi_main_network
     expose: ["9090"]
