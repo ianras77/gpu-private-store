@@ -1,0 +1,28 @@
+<View>
+  <Header value="RI speech quality review" size="4" />
+  <Text name="model_alias" value="$model_alias" />
+  <Audio name="audio" value="$audio" />
+
+  <Header value="Reference text" />
+  <Text name="reference_text" value="$reference_text" />
+  <Header value="RI speech recognition result" />
+  <Text name="transcription_text" value="$transcription_text" />
+
+  <Header value="Audio quality" />
+  <Rating name="naturalness" toName="audio" maxRating="5" required="true" />
+  <Rating name="intelligibility" toName="audio" maxRating="5" required="true" />
+  <Choices name="audio_usable" toName="audio" choice="single" showInline="true" required="true">
+    <Choice value="Usable" />
+    <Choice value="Needs review" />
+    <Choice value="Unusable" />
+  </Choices>
+
+  <Header value="Transcript accuracy" />
+  <Choices name="transcript_accurate" toName="transcription_text" choice="single" showInline="true" required="true">
+    <Choice value="Accurate" />
+    <Choice value="Minor correction" />
+    <Choice value="Major correction" />
+  </Choices>
+  <TextArea name="corrected_transcript" toName="transcription_text" rows="4" />
+  <TextArea name="review_notes" toName="transcription_text" rows="3" />
+</View>

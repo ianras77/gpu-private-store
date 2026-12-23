@@ -29,6 +29,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/dags:/opt/airflow/dags
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/logs:/opt/airflow/logs
+      - ${APP_DATA_DIR}/app-data/learning-airflow/named/ri-media:/opt/airflow/ri-media
     environment: &airflow-environment
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow:8080/execution/
@@ -61,7 +62,7 @@ services:
       MLFLOW_TRACKING_USERNAME: ${AIRFLOW_MLFLOW_TRACKING_USERNAME:-}
       MLFLOW_TRACKING_PASSWORD: ${AIRFLOW_MLFLOW_TRACKING_PASSWORD:-}
       AIRFLOW_MLFLOW_EXPERIMENT_NAME: ${AIRFLOW_MLFLOW_EXPERIMENT_NAME:-Rassy Airflow}
-    command: ["bash", "-ec", "install -m 0644 /opt/airflow/packaged-dags/ri_quality_workbench.py /opt/airflow/dags/ri_quality_workbench.py && airflow db migrate"]
+    command: ["bash", "-ec", "install -m 0644 /opt/airflow/packaged-dags/*.py /opt/airflow/dags/ && airflow db migrate"]
 
   airflow:
     image: runtipi-local-learning-airflow:3.4.1
@@ -80,6 +81,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/dags:/opt/airflow/dags
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/logs:/opt/airflow/logs
+      - ${APP_DATA_DIR}/app-data/learning-airflow/named/ri-media:/opt/airflow/ri-media
     environment: *airflow-environment
     command: ["airflow", "api-server", "--port", "8080"]
     x-runtipi:
@@ -101,6 +103,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/dags:/opt/airflow/dags
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/logs:/opt/airflow/logs
+      - ${APP_DATA_DIR}/app-data/learning-airflow/named/ri-media:/opt/airflow/ri-media
     environment: *airflow-environment
     command: ["airflow", "scheduler"]
 
@@ -119,6 +122,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/dags:/opt/airflow/dags
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/logs:/opt/airflow/logs
+      - ${APP_DATA_DIR}/app-data/learning-airflow/named/ri-media:/opt/airflow/ri-media
     environment: *airflow-environment
     command: ["airflow", "dag-processor"]
 
@@ -137,6 +141,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/dags:/opt/airflow/dags
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/logs:/opt/airflow/logs
+      - ${APP_DATA_DIR}/app-data/learning-airflow/named/ri-media:/opt/airflow/ri-media
     environment: *airflow-environment
     command: ["airflow", "triggerer"]
 

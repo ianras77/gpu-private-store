@@ -1,0 +1,40 @@
+<View>
+  <Header value="RI embedding and reranking review" size="4" />
+  <Text name="query" value="$query" />
+
+  <Header value="Candidate 1" />
+  <Text name="document_1" value="$document_1" />
+  <Text name="score_1" value="$score_1" />
+  <Choices name="relevance_1" toName="document_1" choice="single" showInline="true" required="true">
+    <Choice value="Relevant" />
+    <Choice value="Partly relevant" />
+    <Choice value="Not relevant" />
+  </Choices>
+
+  <Header value="Candidate 2" />
+  <Text name="document_2" value="$document_2" />
+  <Text name="score_2" value="$score_2" />
+  <Choices name="relevance_2" toName="document_2" choice="single" showInline="true" required="true">
+    <Choice value="Relevant" />
+    <Choice value="Partly relevant" />
+    <Choice value="Not relevant" />
+  </Choices>
+
+  <Header value="Candidate 3" />
+  <Text name="document_3" value="$document_3" />
+  <Text name="score_3" value="$score_3" />
+  <Choices name="relevance_3" toName="document_3" choice="single" showInline="true" required="true">
+    <Choice value="Relevant" />
+    <Choice value="Partly relevant" />
+    <Choice value="Not relevant" />
+  </Choices>
+
+  <Header value="Which result should be first?" />
+  <Choices name="preferred_document" toName="query" choice="single" required="true">
+    <Choice value="Candidate 1" />
+    <Choice value="Candidate 2" />
+    <Choice value="Candidate 3" />
+    <Choice value="Tie" />
+  </Choices>
+  <TextArea name="review_notes" toName="query" rows="3" />
+</View>

@@ -10,8 +10,10 @@
   <Text name="context" value="$context" />
 
   <Header value="Candidate A" />
+  <Text name="model_alias_a" value="$model_alias_a" />
   <View className="candidate"><Text name="response_a" value="$response_a" /></View>
   <Header value="Candidate B" />
+  <Text name="model_alias_b" value="$model_alias_b" />
   <View className="candidate"><Text name="response_b" value="$response_b" /></View>
 
   <View className="review-section">

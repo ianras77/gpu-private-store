@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "learning-airflow",
   "description": "Apache Airflow 3 workbench for scheduled learning pipelines, with scoped RassyIntelligence API access.",
-  "tipi_version": 14,
+  "tipi_version": 15,
   "version": "3.4.1",
   "categories": [
     "utilities"
@@ -79,6 +79,18 @@
       "label": "Label Studio project ID",
       "required": false,
       "env_variable": "AIRFLOW_LABEL_STUDIO_PROJECT_ID"
+    },
+    {
+      "type": "text",
+      "label": "Label Studio retrieval review project ID",
+      "required": false,
+      "env_variable": "AIRFLOW_LABEL_STUDIO_RETRIEVAL_PROJECT_ID"
+    },
+    {
+      "type": "text",
+      "label": "Label Studio speech review project ID",
+      "required": false,
+      "env_variable": "AIRFLOW_LABEL_STUDIO_SPEECH_PROJECT_ID"
     },
     {
       "type": "text",

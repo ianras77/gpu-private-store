@@ -18,6 +18,7 @@ services:
       - 3222:8080
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/data:/label-studio/data
+      - ${ROOT_FOLDER_HOST:-/data/runtipi}/app-data/gpu-private-store/learning-airflow/app-data/learning-airflow/named/ri-media:/label-studio/ri-media:ro
     environment:
       DJANGO_DB: default
       POSTGRE_NAME: labelstudio
@@ -36,6 +37,8 @@ services:
       OPENAI_API_BASE: ${LABEL_STUDIO_RASSYINTELLIGENCE_BASE_URL:-${LABEL_STUDIO_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://192.168.1.162:8844/v1}}}
       OPENAI_BASE_URL: ${LABEL_STUDIO_RASSYINTELLIGENCE_BASE_URL:-${LABEL_STUDIO_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://192.168.1.162:8844/v1}}}
       ML_BLOCK_LOCAL_IP: "false"
+      LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED: "true"
+      LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT: /label-studio/ri-media
     x-runtipi:
       is_main: true
       internal_port: 8080
@@ -61,6 +64,79 @@ services:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend:/data
     expose:
       - "9090"
+
+  label-studio-ml-intelligence:
+    image: heartexlabs/label-studio-ml-backend:llm-master@sha256:a11941d9d0813f34ec9f849518f7c5d0ead38004c35f3bb74cfc2dcf73211f15
+    init: true
+    restart: unless-stopped
+    depends_on:
+      - labelstudio
+    environment: &ri-llm-backend-env
+      MODEL_DIR: /data/models
+      OPENAI_PROVIDER: openai
+      OPENAI_API_KEY: ${LABEL_STUDIO_RASSYINTELLIGENCE_API_KEY:-}
+      OPENAI_BASE_URL: ${LABEL_STUDIO_RASSYINTELLIGENCE_BASE_URL:-http://192.168.1.162:8844/v1}
+      OPENAI_MODEL: rassy-intelligence
+      USE_INTERNAL_PROMPT_TEMPLATE: "1"
+      PROMPT_PREFIX: prompt
+      NUM_RESPONSES: "1"
+      TEMPERATURE: "0.2"
+      LOG_LEVEL: INFO
+    volumes:
+      - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-intelligence:/data
+    expose: ["9090"]
+
+  label-studio-ml-code:
+    image: heartexlabs/label-studio-ml-backend:llm-master@sha256:a11941d9d0813f34ec9f849518f7c5d0ead38004c35f3bb74cfc2dcf73211f15
+    init: true
+    restart: unless-stopped
+    depends_on:
+      - labelstudio
+    environment:
+      <<: *ri-llm-backend-env
+      OPENAI_MODEL: rassy-code
+    volumes:
+      - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-code:/data
+    expose: ["9090"]
+
+  label-studio-ml-fast:
+    image: heartexlabs/label-studio-ml-backend:llm-master@sha256:a11941d9d0813f34ec9f849518f7c5d0ead38004c35f3bb74cfc2dcf73211f15
+    init: true
+    restart: unless-stopped
+    depends_on:
+      - labelstudio
+    environment:
+      <<: *ri-llm-backend-env
+      OPENAI_MODEL: rassy-fast
+    volumes:
+      - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-fast:/data
+    expose: ["9090"]
+
+  label-studio-ml-work:
+    image: heartexlabs/label-studio-ml-backend:llm-master@sha256:a11941d9d0813f34ec9f849518f7c5d0ead38004c35f3bb74cfc2dcf73211f15
+    init: true
+    restart: unless-stopped
+    depends_on:
+      - labelstudio
+    environment:
+      <<: *ri-llm-backend-env
+      OPENAI_MODEL: rassy-work
+    volumes:
+      - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-work:/data
+    expose: ["9090"]
+
+  label-studio-ml-auto:
+    image: heartexlabs/label-studio-ml-backend:llm-master@sha256:a11941d9d0813f34ec9f849518f7c5d0ead38004c35f3bb74cfc2dcf73211f15
+    init: true
+    restart: unless-stopped
+    depends_on:
+      - labelstudio
+    environment:
+      <<: *ri-llm-backend-env
+      OPENAI_MODEL: rassy-auto
+    volumes:
+      - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-auto:/data
+    expose: ["9090"]
 
 x-runtipi:
   schema_version: 2

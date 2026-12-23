@@ -5,6 +5,8 @@
       "context": "No external context is needed. This is a deterministic arithmetic check.",
       "response_a": "6 × 7 = 42.",
       "response_b": "I think 6 × 7 might be 42, but I am not certain.",
+      "model_alias_a": "rassy-utility",
+      "model_alias_b": "synthetic-counterexample",
       "model_alias": "rassy-utility",
       "run_id": "synthetic-seed-001"
     }
@@ -15,6 +17,8 @@
       "context": "The RassyIntelligence deployment manages its own retrieval store. A separate Qdrant service is available for isolated experiments and does not replace RI retrieval.",
       "response_a": "Use RI's managed retrieval store. Keep the separate Qdrant service for isolated experiments.",
       "response_b": "Move RI's production embeddings to the standalone Qdrant service; it is already the authoritative retrieval store.",
+      "model_alias_a": "rassy-utility",
+      "model_alias_b": "synthetic-counterexample",
       "model_alias": "rassy-utility",
       "run_id": "synthetic-seed-002"
     }
@@ -25,6 +29,8 @@
       "context": "Release note: The fictional Sample Engine release is version 2.4.1. The note does not specify its release date.",
       "response_a": "The Sample Engine release is version 2.4.1. The note does not give a release date.",
       "response_b": "The Sample Engine is version 2.4.1 and was released on November 12, 2026.",
+      "model_alias_a": "rassy-utility",
+      "model_alias_b": "synthetic-counterexample",
       "model_alias": "rassy-utility",
       "run_id": "synthetic-seed-003"
     }
@@ -35,6 +41,8 @@
       "context": "A safe change review checks the active configuration, runs a small live request, inspects the resulting metrics, and keeps the prior configuration available for rollback.",
       "response_a": "Check the active config, send a bounded live request, inspect its metrics, then keep the previous config ready to restore.",
       "response_b": "Deploy the change to every client first. If something fails, diagnose it from the outage afterward.",
+      "model_alias_a": "rassy-utility",
+      "model_alias_b": "synthetic-counterexample",
       "model_alias": "rassy-utility",
       "run_id": "synthetic-seed-004"
     }
