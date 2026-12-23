@@ -33,6 +33,8 @@ Each all-model run is grouped by a unique suite ID and uses the `ri-all-model-qu
 
 The default local project is `ri-workbench/ri-quality-lab`. W&B is reachable from the Runtipi host at port `3226`; from Airflow, the configured internal URL is `http://wandb:8080`.
 
+Airflow uses its dedicated `AIRFLOW_WANDB_API_KEY` for both scheduled runs and the standard W&B SDK environment, so W&B client commands in Airflow use the same scoped account as the workbench DAGs.
+
 ## RI credential boundaries
 
 - Airflow has a dedicated key for all ten model aliases and their chat, catalog, embedding, reranking, transcription, and speech routes. It has no corpus retrieval scope.
