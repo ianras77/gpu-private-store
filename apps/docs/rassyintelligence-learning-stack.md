@@ -9,12 +9,12 @@ The workbench is ready for a short, repeatable loop: run a bounded RI check, com
 1. Open [Airflow](http://192.168.1.162:3220) and trigger `ri_quality_workbench_smoke`. It asks `rassy-utility` for one deterministic answer and records status, latency, token counts, and model alias in W&B Local and MLflow.
 2. Open [Label Studio](http://192.168.1.162:3222) and use the **RI Response Quality Lab** project. Four synthetic examples are included so the full review loop is ready without uploading private data.
 3. In Label Studio, compare candidates A and B, rate helpfulness and factuality, select issue categories, and optionally ask the connected RI model for a third draft.
-4. After completing reviews, trigger `labelstudio_review_labels_to_wandb` in Airflow. It writes categorical labels and ratings to a W&B Table. It leaves prompts, answers, corrections, and reviewer notes out of that export.
+4. After completing reviews, trigger `labelstudio_review_labels_to_wandb` in Airflow. It writes categorical labels and ratings to a W&B Table. It leaves prompts, answers, corrections, and reviewer notes out of that export. The first export is expected to contain zero annotations until someone completes the seed tasks.
 5. Open the [W&B RI quality project](http://192.168.1.162:3226/ri-workbench/ri-quality-lab) to compare runs and review label-export tables. The initial project includes a verified RI smoke run and a small synthetic seed table.
 
 The W&B owner login and generated password are stored in `/data/runtipi/backups/gpu-private-store/learning-wandb/owner-credentials.txt` with owner-only permissions. Airflow uses a separate W&B API key with only the permissions needed to log runs.
 
-The Label Studio owner login and generated password are stored in `/data/runtipi/backups/gpu-private-store/learning-label-studio/owner-credentials.txt` with owner-only permissions.
+The Airflow owner login and generated password are stored in `/data/runtipi/user-config/gpu-private-store/learning-airflow/owner-credentials.txt` with owner-only permissions. The Label Studio owner login and generated password are stored in `/data/runtipi/backups/gpu-private-store/learning-label-studio/owner-credentials.txt` with owner-only permissions.
 
 ## RassyIntelligence connection
 
@@ -82,6 +82,8 @@ All three clients use the same RI base URL with separate app-scoped keys. Their 
 ### Label Studio
 
 The **RI Response Quality Lab** project uses a pairwise review form. Reviewers choose A, B, Tie, or Both poor; score helpfulness and factuality for each candidate; mark candidate-specific issue types; and can write a corrected answer or private review note. The **Ask RI for a third draft** box uses the bundled model backend at `http://label-studio-ml:9090` with the `rassy-utility` alias. Treat model suggestions as drafts and make the human label the source of truth.
+
+Airflow uses a Label Studio personal access token stored in its private app settings. Before each export, the DAG exchanges it for a short-lived access token and then reads the project API.
 
 For a useful first pass, review the four synthetic seed tasks and record why one candidate is better. Then add an explicitly approved dataset through the Label Studio project import screen. Keep source material and personal data out of W&B exports unless you deliberately change the Airflow export policy.
 
