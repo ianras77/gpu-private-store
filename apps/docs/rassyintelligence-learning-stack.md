@@ -14,6 +14,8 @@ The workbench is ready for a short, repeatable loop: run a bounded RI check, com
 
 The W&B owner login and generated password are stored in `/data/runtipi/backups/gpu-private-store/learning-wandb/owner-credentials.txt` with owner-only permissions. Airflow uses a separate W&B API key with only the permissions needed to log runs.
 
+The Label Studio owner login and generated password are stored in `/data/runtipi/backups/gpu-private-store/learning-label-studio/owner-credentials.txt` with owner-only permissions.
+
 ## RassyIntelligence connection
 
 - Base URL: `http://192.168.1.162:8844/v1`
