@@ -7,7 +7,7 @@
   "force_pull": false,
   "id": "learning-label-studio",
   "description": "Label Studio annotation workspace with scoped RassyIntelligence model access.",
-  "tipi_version": 13,
+  "tipi_version": 14,
   "version": "1.23.2",
   "categories": [
     "ai",

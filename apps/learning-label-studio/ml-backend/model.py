@@ -74,10 +74,12 @@ def chat_completion_call(messages, params, *args, **kwargs):
     request_params = {
         "messages": messages,
         "model": model,
-        "n": params.get("num_responses", OpenAIInteractive.NUM_RESPONSES),
         "temperature": params.get("temperature", OpenAIInteractive.TEMPERATURE),
         "max_tokens": int(params.get("max_tokens") or OpenAIInteractive.MAX_TOKENS),
     }
+    num_responses = int(params.get("num_responses", OpenAIInteractive.NUM_RESPONSES))
+    if num_responses != 1:
+        request_params["n"] = num_responses
 
     completion = client.chat.completions.create(**request_params)
 
