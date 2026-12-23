@@ -17,7 +17,9 @@ services:
   airflow-init:
     image: runtipi-local-learning-airflow:3.4.1
     pull_policy: build
-    build: .
+    build:
+      context: .
+      network: host
     restart: "no"
     depends_on:
       postgres:
@@ -49,7 +51,9 @@ services:
   airflow:
     image: runtipi-local-learning-airflow:3.4.1
     pull_policy: build
-    build: .
+    build:
+      context: .
+      network: host
     restart: unless-stopped
     depends_on:
       postgres:
@@ -71,7 +75,9 @@ services:
   scheduler:
     image: runtipi-local-learning-airflow:3.4.1
     pull_policy: build
-    build: .
+    build:
+      context: .
+      network: host
     restart: unless-stopped
     depends_on:
       postgres:
@@ -88,7 +94,9 @@ services:
   dag-processor:
     image: runtipi-local-learning-airflow:3.4.1
     pull_policy: build
-    build: .
+    build:
+      context: .
+      network: host
     restart: unless-stopped
     depends_on:
       postgres:
@@ -104,7 +112,9 @@ services:
   triggerer:
     image: runtipi-local-learning-airflow:3.4.1
     pull_policy: build
-    build: .
+    build:
+      context: .
+      network: host
     restart: unless-stopped
     depends_on:
       postgres:

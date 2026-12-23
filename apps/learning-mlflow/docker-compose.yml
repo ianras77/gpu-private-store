@@ -21,6 +21,7 @@ services:
     build:
       context: ./mlflow
       dockerfile: Dockerfile
+      network: host
     image: runtipi-local-learning-mlflow:3.19.0
     pull_policy: build
     restart: "no"
@@ -41,6 +42,7 @@ services:
     build:
       context: ./mlflow
       dockerfile: Dockerfile
+      network: host
     image: runtipi-local-learning-mlflow:3.19.0
     pull_policy: build
     restart: unless-stopped

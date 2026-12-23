@@ -9,7 +9,9 @@ services:
     volumes:
     - ${APP_DATA_DIR}/app-data/tika/named/ocr-data:/var/lib/postgresql/data
   ocr-ingester:
-    build: ./ocr-ingester
+    build:
+      context: ./ocr-ingester
+      network: host
     restart: unless-stopped
     environment:
     - DB_HOST=db
