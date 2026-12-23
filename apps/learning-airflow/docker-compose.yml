@@ -16,6 +16,7 @@ services:
 
   airflow-init:
     image: runtipi-local-learning-airflow:3.4.1
+    pull_policy: build
     build: .
     restart: "no"
     depends_on:
@@ -47,6 +48,7 @@ services:
 
   airflow:
     image: runtipi-local-learning-airflow:3.4.1
+    pull_policy: build
     build: .
     restart: unless-stopped
     depends_on:
@@ -68,6 +70,7 @@ services:
 
   scheduler:
     image: runtipi-local-learning-airflow:3.4.1
+    pull_policy: build
     build: .
     restart: unless-stopped
     depends_on:
@@ -84,6 +87,7 @@ services:
 
   dag-processor:
     image: runtipi-local-learning-airflow:3.4.1
+    pull_policy: build
     build: .
     restart: unless-stopped
     depends_on:
@@ -99,6 +103,7 @@ services:
 
   triggerer:
     image: runtipi-local-learning-airflow:3.4.1
+    pull_policy: build
     build: .
     restart: unless-stopped
     depends_on:

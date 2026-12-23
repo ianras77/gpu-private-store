@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "tika",
   "description": "Apache Tika document and OCR extraction service for local workflows.",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "4.3.0",
   "categories": [
     "utilities"
@@ -20,5 +20,5 @@
   ],
   "no_gui": true,
   "created_at": 1774316487202,
-  "updated_at": 1797995891965
+  "updated_at": 1797997070987
 }

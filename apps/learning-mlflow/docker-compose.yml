@@ -22,6 +22,7 @@ services:
       context: ./mlflow
       dockerfile: Dockerfile
     image: runtipi-local-learning-mlflow:3.19.0
+    pull_policy: build
     restart: "no"
     depends_on:
       postgres:
@@ -41,6 +42,7 @@ services:
       context: ./mlflow
       dockerfile: Dockerfile
     image: runtipi-local-learning-mlflow:3.19.0
+    pull_policy: build
     restart: unless-stopped
     depends_on:
       postgres:
@@ -58,7 +60,7 @@ services:
       MLFLOW_AUTH_CONFIG_PATH: /tmp/basic_auth.ini
       MLFLOW_AUTH_DATABASE_URI: postgresql+psycopg2://postgres:postgres@postgres:5432/mlflowauth
       MLFLOW_ADMIN_USERNAME: ${MLFLOW_ADMIN_USERNAME:-ian}
-      MLFLOW_ADMIN_PASSWORD: ${MLFLOW_ADMIN_PASSWORD:-Mycobacteri@98}
+      MLFLOW_ADMIN_PASSWORD: ${MLFLOW_ADMIN_PASSWORD:?Set the existing MLflow admin password in Runtipi app settings}
       MLFLOW_DEFAULT_PERMISSION: ${MLFLOW_DEFAULT_PERMISSION:-READ}
     command:
       - server

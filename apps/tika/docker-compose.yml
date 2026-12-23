@@ -21,6 +21,7 @@ services:
     - tika
     - db
     image: runtipi-local-tika-ocr-ingester:latest
+    pull_policy: build
   tika:
     image: apache/tika:4.3.0-full
     restart: unless-stopped
