@@ -23,6 +23,8 @@ In Label Studio at `http://<runtipi-host>:3222`:
 - **RI Retrieval and Ranking Lab** shows the query, candidate documents, and embedding/reranker scores. Mark relevant documents and the preferred order.
 - **RI Speech Quality Lab** plays the generated audio and shows the reference and transcribed text. Rate naturalness and intelligibility and mark transcription issues.
 
+The suite registers a project-scoped, read-only local storage connection for the mounted RI audio folder before it imports speech tasks, so generated WAV files can play in the browser.
+
 After completing reviews, trigger `ri_export_all_model_reviews_to_wandb`. It writes task and run IDs, model aliases, categorical labels, and ratings to a W&B review table. The export excludes prompt and answer text, transcripts, corrections, notes, and audio.
 
 ## W&B organization

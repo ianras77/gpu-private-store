@@ -307,7 +307,7 @@ def ri_all_model_quality_suite():
                        route=stt_response.headers.get("X-Rassy-Route", "rassy-stt"))
                 speech_task = {
                     "data": {
-                        "audio": f"/data/local-files/?d={filename}",
+                        "audio": f"/data/local-files/?d=ri-media/{filename}",
                         "model_alias": "rassy-tts + rassy-stt",
                         "reference_text": reference,
                         "transcription_text": transcript,
@@ -349,6 +349,39 @@ def ri_all_model_quality_suite():
         refresh.raise_for_status()
         ls_headers = {"Authorization": f"Bearer {refresh.json()['access']}"}
 
+        def ensure_speech_media_storage(project_id: str) -> None:
+            """Register the mounted RI audio folder for project-scoped file access."""
+            storage_url = f"{label_studio_base}/api/storages/localfiles/"
+            response = requests.get(
+                storage_url, headers=ls_headers, params={"project": project_id}, timeout=30,
+            )
+            response.raise_for_status()
+            storages = response.json()
+            if isinstance(storages, dict):
+                storages = storages.get("results", [])
+            target_path = "/label-studio/ri-media"
+            if any(
+                str(item.get("path", "")).rstrip("/") == target_path
+                and str(item.get("project")) == str(project_id)
+                for item in storages
+            ):
+                return
+
+            created = requests.post(
+                storage_url,
+                headers=ls_headers,
+                json={
+                    "project": int(project_id),
+                    "title": "RI Speech Samples",
+                    "path": target_path,
+                    "regex_filter": r".*\.wav$",
+                    "use_blob_urls": False,
+                    "synchronizable": False,
+                },
+                timeout=30,
+            )
+            created.raise_for_status()
+
         def import_tasks(project_setting: str, tasks: list[dict[str, Any]]) -> int:
             if not tasks:
                 return 0
@@ -364,6 +397,8 @@ def ri_all_model_quality_suite():
         retrieval_imported = import_tasks(
             "AIRFLOW_LABEL_STUDIO_RETRIEVAL_PROJECT_ID", [retrieval_task] if retrieval_task else []
         )
+        if speech_task:
+            ensure_speech_media_storage(required("AIRFLOW_LABEL_STUDIO_SPEECH_PROJECT_ID"))
         speech_imported = import_tasks(
             "AIRFLOW_LABEL_STUDIO_SPEECH_PROJECT_ID", [speech_task] if speech_task else []
         )
