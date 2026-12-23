@@ -36,7 +36,7 @@ services:
       internal_port: 8080
 
   label-studio-ml:
-    image: heartexlabs/label-studio-ml-backend:llm-master
+    image: heartexlabs/label-studio-ml-backend:llm-master@sha256:a11941d9d0813f34ec9f849518f7c5d0ead38004c35f3bb74cfc2dcf73211f15
     init: true
     restart: unless-stopped
     depends_on:
