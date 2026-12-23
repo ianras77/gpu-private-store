@@ -211,13 +211,27 @@ def labelstudio_review_labels_to_wandb():
             if isinstance(payload, list):
                 tasks.extend(payload)
                 break
-            tasks.extend(payload.get("results", []))
-            if not payload.get("next"):
+            page_tasks = payload.get("tasks", payload.get("results", []))
+            tasks.extend(page_tasks)
+            total = payload.get("total")
+            next_page = bool(payload.get("next")) or (
+                len(page_tasks) == 100 and (total is None or len(tasks) < int(total))
+            )
+            if not next_page:
                 break
             page += 1
 
         rows: list[list[Any]] = []
         for task_data in tasks:
+            # Label Studio's task collection omits full annotation payloads. Fetch
+            # detail only for labeled tasks so large projects avoid one request per
+            # unanswered item while retaining the actual categorical annotations.
+            if not task_data.get("annotations") and int(task_data.get("total_annotations", 0)):
+                detail = requests.get(
+                    f"{base}/api/tasks/{task_data['id']}", headers=headers, timeout=45
+                )
+                detail.raise_for_status()
+                task_data = detail.json()
             for annotation in task_data.get("annotations", []):
                 if annotation.get("was_cancelled") or not annotation.get("result"):
                     continue
