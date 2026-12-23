@@ -15,6 +15,19 @@ Open Airflow at `http://<runtipi-host>:3220` and run these DAGs in order:
 
 The sweep tests `rassy-intelligence`, `rassy-code`, `rassy-fast`, `rassy-utility`, `rassy-work`, `rassy-auto`, `rassy-embed`, `rassy-rerank`, `rassy-stt`, and `rassy-tts`. The six chat lanes each receive three fixed synthetic cases. Embedding and reranking get a shared evidence query and three synthetic documents. TTS creates a short private WAV sample and STT transcribes it for a content-free word error rate.
 
+For RI project knowledge, run `ri_project_knowledge_sync` first. It runs daily at
+03:15 UTC and indexes only the read-only `benchmarks`, `config`, `docs`, `edge`,
+`scripts`, `services`, and `tests` directories plus selected root project guides.
+Environment files, reports, runtime state, model files, and generated artifacts
+are outside the mounts. Publication is change-aware, the exact active source list
+is shared with Label Studio as a local manifest, and retired bundles are deleted.
+
+After a successful sync, trigger `ri_project_knowledge_model_sweep`. It asks one
+real question of the private RI retrieval service, exercises all six RI chat
+aliases with the same verified evidence, writes content-free metrics to W&B, and
+creates Retrieval and Response Quality tasks in Label Studio for human review.
+W&B does not receive retrieved text, model answers, or content hashes.
+
 ## Human review loop
 
 In Label Studio at `http://<runtipi-host>:3222`:
@@ -24,6 +37,10 @@ In Label Studio at `http://<runtipi-host>:3222`:
 - **RI Speech Quality Lab** plays the generated audio and shows the reference and transcribed text. Rate naturalness and intelligibility and mark transcription issues.
 
 The suite registers a project-scoped, read-only local storage connection for the mounted RI audio folder before it imports speech tasks, so generated WAV files can play in the browser.
+
+The six interactive assistants also query the private RI project corpus on each
+task. They include verified source IDs, file paths, and spans in the model context;
+retrieval failures are reported instead of silently sending an ungrounded request.
 
 After completing reviews, trigger `ri_export_all_model_reviews_to_wandb`. It writes task and run IDs, model aliases, categorical labels, and ratings to a W&B review table. The export excludes prompt and answer text, transcripts, corrections, notes, and audio.
 
@@ -37,8 +54,9 @@ Airflow uses its dedicated `AIRFLOW_WANDB_API_KEY` for both scheduled runs and t
 
 ## RI credential boundaries
 
-- Airflow has a dedicated key for all ten model aliases and their chat, catalog, embedding, reranking, transcription, and speech routes. It has no corpus retrieval scope.
-- Label Studio assistants use a separate key scoped to the six chat aliases and the chat endpoint.
+- Airflow has a dedicated key for all ten model aliases, its existing chat/catalog/embedding/reranking/speech routes, and scoped private-corpus query, ingest, delete, and status operations.
+- Label Studio assistants use a separate key scoped to the six chat aliases, chat, and private-corpus query/status. They cannot publish or delete source bundles.
+- Both app grants address the same private `ri-project` corpus and exact 100-ID source allowlist; Label Studio has read-only retrieval access.
 - Rotate these keys independently through their private Runtipi app settings and the matching RI app-key configuration.
 
 ## Storage and privacy

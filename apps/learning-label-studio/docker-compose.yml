@@ -33,6 +33,7 @@ services:
       RASSYINTELLIGENCE_API_KEY: ${LABEL_STUDIO_RASSYINTELLIGENCE_API_KEY:-${LABEL_STUDIO_RASSYCODEX_API_KEY:-${RASSYCODEX_API_KEY:-${LABEL_STUDIO_OPENAI_API_KEY:-}}}}
       RASSYINTELLIGENCE_CHAT_MODEL: ${LABEL_STUDIO_RASSYINTELLIGENCE_CHAT_MODEL:-rassy-utility}
       RASSYINTELLIGENCE_EMBED_MODEL: ${LABEL_STUDIO_RASSYINTELLIGENCE_EMBED_MODEL:-rassy-embed}
+      RASSYINTELLIGENCE_CORPUS_GRANT: ${LABEL_STUDIO_RASSYINTELLIGENCE_CORPUS_GRANT:-learning-label-studio-ri-project}
       OPENAI_API_KEY: ${LABEL_STUDIO_RASSYINTELLIGENCE_API_KEY:-${LABEL_STUDIO_RASSYCODEX_API_KEY:-${RASSYCODEX_API_KEY:-${LABEL_STUDIO_OPENAI_API_KEY:-}}}}
       OPENAI_API_BASE: ${LABEL_STUDIO_RASSYINTELLIGENCE_BASE_URL:-${LABEL_STUDIO_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://192.168.1.162:8844/v1}}}
       OPENAI_BASE_URL: ${LABEL_STUDIO_RASSYINTELLIGENCE_BASE_URL:-${LABEL_STUDIO_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://192.168.1.162:8844/v1}}}
@@ -55,6 +56,10 @@ services:
       OPENAI_API_KEY: ${LABEL_STUDIO_RASSYINTELLIGENCE_API_KEY:-}
       OPENAI_BASE_URL: ${LABEL_STUDIO_RASSYINTELLIGENCE_BASE_URL:-http://192.168.1.162:8844/v1}
       OPENAI_MODEL: ${LABEL_STUDIO_RASSYINTELLIGENCE_CHAT_MODEL:-rassy-utility}
+      RASSYINTELLIGENCE_CORPUS_GRANT: ${LABEL_STUDIO_RASSYINTELLIGENCE_CORPUS_GRANT:-learning-label-studio-ri-project}
+      RASSYINTELLIGENCE_RETRIEVAL_MANIFEST: /run/ri-project-knowledge/active-sources.json
+      RASSYINTELLIGENCE_RETRIEVAL_TOP_K: "5"
+      RASSYINTELLIGENCE_RETRIEVAL_CONTEXT_BUDGET_TOKENS: "4500"
       USE_INTERNAL_PROMPT_TEMPLATE: "1"
       PROMPT_PREFIX: prompt
       NUM_RESPONSES: "1"
@@ -64,6 +69,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend:/data
       - ${ROOT_FOLDER_HOST:-/data/runtipi}/apps/gpu-private-store/learning-label-studio/ml-backend/model.py:/app/model.py:ro
+      - ${ROOT_FOLDER_HOST:-/data/runtipi}/app-data/gpu-private-store/learning-airflow/app-data/learning-airflow/named/ri-project-knowledge:/run/ri-project-knowledge:ro
     networks:
       - tipi_main_network
     expose:
@@ -90,6 +96,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-intelligence:/data
       - ${ROOT_FOLDER_HOST:-/data/runtipi}/apps/gpu-private-store/learning-label-studio/ml-backend/model.py:/app/model.py:ro
+      - ${ROOT_FOLDER_HOST:-/data/runtipi}/app-data/gpu-private-store/learning-airflow/app-data/learning-airflow/named/ri-project-knowledge:/run/ri-project-knowledge:ro
     networks:
       - tipi_main_network
     expose: ["9090"]
@@ -106,6 +113,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-code:/data
       - ${ROOT_FOLDER_HOST:-/data/runtipi}/apps/gpu-private-store/learning-label-studio/ml-backend/model.py:/app/model.py:ro
+      - ${ROOT_FOLDER_HOST:-/data/runtipi}/app-data/gpu-private-store/learning-airflow/app-data/learning-airflow/named/ri-project-knowledge:/run/ri-project-knowledge:ro
     networks:
       - tipi_main_network
     expose: ["9090"]
@@ -122,6 +130,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-fast:/data
       - ${ROOT_FOLDER_HOST:-/data/runtipi}/apps/gpu-private-store/learning-label-studio/ml-backend/model.py:/app/model.py:ro
+      - ${ROOT_FOLDER_HOST:-/data/runtipi}/app-data/gpu-private-store/learning-airflow/app-data/learning-airflow/named/ri-project-knowledge:/run/ri-project-knowledge:ro
     networks:
       - tipi_main_network
     expose: ["9090"]
@@ -138,6 +147,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-work:/data
       - ${ROOT_FOLDER_HOST:-/data/runtipi}/apps/gpu-private-store/learning-label-studio/ml-backend/model.py:/app/model.py:ro
+      - ${ROOT_FOLDER_HOST:-/data/runtipi}/app-data/gpu-private-store/learning-airflow/app-data/learning-airflow/named/ri-project-knowledge:/run/ri-project-knowledge:ro
     networks:
       - tipi_main_network
     expose: ["9090"]
@@ -154,6 +164,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend-auto:/data
       - ${ROOT_FOLDER_HOST:-/data/runtipi}/apps/gpu-private-store/learning-label-studio/ml-backend/model.py:/app/model.py:ro
+      - ${ROOT_FOLDER_HOST:-/data/runtipi}/app-data/gpu-private-store/learning-airflow/app-data/learning-airflow/named/ri-project-knowledge:/run/ri-project-knowledge:ro
     networks:
       - tipi_main_network
     expose: ["9090"]

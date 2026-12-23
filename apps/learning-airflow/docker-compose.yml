@@ -48,6 +48,7 @@ services:
       RASSYINTELLIGENCE_CHAT_MODEL: ${AIRFLOW_RASSYINTELLIGENCE_CHAT_MODEL:-rassy-utility}
       RASSYINTELLIGENCE_CODER_MODEL: ${AIRFLOW_RASSYINTELLIGENCE_CODER_MODEL:-rassy-code}
       RASSYINTELLIGENCE_EMBED_MODEL: ${AIRFLOW_RASSYINTELLIGENCE_EMBED_MODEL:-rassy-embed}
+      RASSYINTELLIGENCE_CORPUS_GRANT: ${AIRFLOW_RASSYINTELLIGENCE_CORPUS_GRANT:-learning-airflow-ri-project}
       OPENAI_API_KEY: ${AIRFLOW_RASSYINTELLIGENCE_API_KEY:-}
       OPENAI_API_BASE: ${AIRFLOW_RASSYINTELLIGENCE_BASE_URL:-http://192.168.1.162:8844/v1}
       OPENAI_BASE_URL: ${AIRFLOW_RASSYINTELLIGENCE_BASE_URL:-http://192.168.1.162:8844/v1}
@@ -107,6 +108,20 @@ services:
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/dags:/opt/airflow/dags
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/logs:/opt/airflow/logs
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/ri-media:/opt/airflow/ri-media
+      - ${APP_DATA_DIR}/app-data/learning-airflow/named/ri-project-knowledge:/opt/airflow/ri-project-state
+      - ${RI_PROJECT_ROOT:-/data/apps/rassyintel}/benchmarks:/opt/airflow/ri-project/benchmarks:ro
+      - ${RI_PROJECT_ROOT:-/data/apps/rassyintel}/config:/opt/airflow/ri-project/config:ro
+      - ${RI_PROJECT_ROOT:-/data/apps/rassyintel}/docs:/opt/airflow/ri-project/docs:ro
+      - ${RI_PROJECT_ROOT:-/data/apps/rassyintel}/edge:/opt/airflow/ri-project/edge:ro
+      - ${RI_PROJECT_ROOT:-/data/apps/rassyintel}/scripts:/opt/airflow/ri-project/scripts:ro
+      - ${RI_PROJECT_ROOT:-/data/apps/rassyintel}/services:/opt/airflow/ri-project/services:ro
+      - ${RI_PROJECT_ROOT:-/data/apps/rassyintel}/tests:/opt/airflow/ri-project/tests:ro
+      - ${RI_PROJECT_ROOT:-/data/apps/rassyintel}/AGENTS.md:/opt/airflow/ri-project/AGENTS.md:ro
+      - ${RI_PROJECT_ROOT:-/data/apps/rassyintel}/CHANGELOG.md:/opt/airflow/ri-project/CHANGELOG.md:ro
+      - ${RI_PROJECT_ROOT:-/data/apps/rassyintel}/LICENSES.md:/opt/airflow/ri-project/LICENSES.md:ro
+      - ${RI_PROJECT_ROOT:-/data/apps/rassyintel}/LOOK.md:/opt/airflow/ri-project/LOOK.md:ro
+      - ${RI_PROJECT_ROOT:-/data/apps/rassyintel}/README.md:/opt/airflow/ri-project/README.md:ro
+      - ${RI_PROJECT_ROOT:-/data/apps/rassyintel}/VERSION:/opt/airflow/ri-project/VERSION:ro
     environment: *airflow-environment
     command: ["airflow", "scheduler"]
 

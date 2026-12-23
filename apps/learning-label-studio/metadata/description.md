@@ -8,6 +8,8 @@ Private Label Studio workspace for RI chat comparison, retrieval relevance, and 
 - Label Studio data and PostgreSQL both use named Runtipi app-data paths.
 - Generated RI speech samples are served from Airflow's named persistent `ri-media` folder, mounted read-only.
 - Six interactive chat assistants are available inside the Runtipi app network.
+- Each assistant retrieves verified, source-scoped RI project references before drafting. Airflow refreshes this private corpus from read-only project mounts; Label Studio has query and status access only.
+- Airflow can send grounded all-model comparisons and retrieved passages to the local Response Quality and Retrieval projects for human review. W&B retains content-free metrics.
 - All six use deterministic sampling and a 512-token output cap supported by each RI lane.
 
 ## RI review workflow
@@ -22,5 +24,5 @@ Private Label Studio workspace for RI chat comparison, retrieval relevance, and 
 ## Connection
 
 - RI OpenAI-compatible base URL: `http://192.168.1.162:8844/v1`.
-- Label Studio assistants use the chat-only `LABEL_STUDIO_RASSYINTELLIGENCE_API_KEY` scope.
+- Label Studio assistants use the six-chat-alias `LABEL_STUDIO_RASSYINTELLIGENCE_API_KEY` plus read-only private retrieval access via the exact RI project grant.
 - Keep the interface private to the LAN and rotate the app key independently from Airflow.
