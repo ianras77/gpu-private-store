@@ -18,8 +18,8 @@ Qdrant from the old `learning` bundle, split into its own Runtipi app.
 - Original compose source: `/data/repos/apps/learning/docker-compose.yml`
 - Split out so vector storage can be managed independently from the other learning tools.
 
-## RassyCodex notes
+## RassyIntelligence notes
 
-- This app is an optional learning-stack Qdrant instance; RassyCodex also runs its own internal Qdrant under `/data/apps/rassycodex`.
-- Keep this app for separate experiments, dataset indexes, or workflows that should not share the RassyCodex internal memory collection.
-- RassyCodex model clients should still call the gateway at `http://host.docker.internal:8844/v1`.
+- This optional Qdrant instance is for isolated datasets and experiments; RassyIntelligence manages its own retrieval store.
+- Do not point RI at this database without an explicit corpus and source grant.
+- RI model clients call `http://192.168.1.162:8844/v1`.

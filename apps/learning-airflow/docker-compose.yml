@@ -9,85 +9,108 @@ services:
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/postgres:/var/lib/postgresql/data
     healthcheck:
-      test:
-        - CMD-SHELL
-        - pg_isready -U airflow -d airflow
+      test: ["CMD-SHELL", "pg_isready -U airflow -d airflow"]
       interval: 10s
       timeout: 5s
       retries: 5
 
+  airflow-init:
+    image: runtipi-local-learning-airflow:3.4.1
+    build: .
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ${APP_DATA_DIR}/app-data/learning-airflow/named/dags:/opt/airflow/dags
+      - ${APP_DATA_DIR}/app-data/learning-airflow/named/logs:/opt/airflow/logs
+    environment: &airflow-environment
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres:5432/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
+      AIRFLOW__API__SECRET_KEY: ${AIRFLOW_API_SECRET_KEY}
+      AIRFLOW_ADMIN_USERNAME: ${AIRFLOW_ADMIN_USERNAME:-airflow}
+      AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:-airflow}
+      AIRFLOW_ADMIN_FIRSTNAME: ${AIRFLOW_ADMIN_FIRSTNAME:-Ian}
+      AIRFLOW_ADMIN_LASTNAME: ${AIRFLOW_ADMIN_LASTNAME:-Rasmussen}
+      AIRFLOW_ADMIN_EMAIL: ${AIRFLOW_ADMIN_EMAIL:-ian@rasies.com}
+      RASSYINTELLIGENCE_BASE_URL: ${AIRFLOW_RASSYINTELLIGENCE_BASE_URL:-http://192.168.1.162:8844/v1}
+      RASSYINTELLIGENCE_API_KEY: ${AIRFLOW_RASSYINTELLIGENCE_API_KEY:-}
+      RASSYINTELLIGENCE_CHAT_MODEL: ${AIRFLOW_RASSYINTELLIGENCE_CHAT_MODEL:-rassy-utility}
+      RASSYINTELLIGENCE_CODER_MODEL: ${AIRFLOW_RASSYINTELLIGENCE_CODER_MODEL:-rassy-code}
+      RASSYINTELLIGENCE_EMBED_MODEL: ${AIRFLOW_RASSYINTELLIGENCE_EMBED_MODEL:-rassy-embed}
+      OPENAI_API_KEY: ${AIRFLOW_RASSYINTELLIGENCE_API_KEY:-}
+      OPENAI_API_BASE: ${AIRFLOW_RASSYINTELLIGENCE_BASE_URL:-http://192.168.1.162:8844/v1}
+      OPENAI_BASE_URL: ${AIRFLOW_RASSYINTELLIGENCE_BASE_URL:-http://192.168.1.162:8844/v1}
+    command: ["airflow", "db", "migrate"]
+
   airflow:
-    image: apache/airflow:2.7.1-python3.10
+    image: runtipi-local-learning-airflow:3.4.1
+    build: .
     restart: unless-stopped
     depends_on:
       postgres:
         condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
     ports:
       - 3220:8080
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/dags:/opt/airflow/dags
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/logs:/opt/airflow/logs
       - /var/run/docker.sock:/var/run/docker.sock:ro
-    environment:
-      AIRFLOW__CORE__EXECUTOR: LocalExecutor
-      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres:5432/airflow
-      AIRFLOW__CORE__LOAD_EXAMPLES: "True"
-      AIRFLOW_ADMIN_USERNAME: ${AIRFLOW_ADMIN_USERNAME:-airflow}
-      AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:-airflow}
-      AIRFLOW_ADMIN_FIRSTNAME: ${AIRFLOW_ADMIN_FIRSTNAME:-Ian}
-      AIRFLOW_ADMIN_LASTNAME: ${AIRFLOW_ADMIN_LASTNAME:-Rasmussen}
-      AIRFLOW_ADMIN_EMAIL: ${AIRFLOW_ADMIN_EMAIL:-ian@rasies.com}
-      RASSYCODEX_API_BASE: ${AIRFLOW_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://host.docker.internal:8844/v1}}
-      RASSYCODEX_API_KEY: ${AIRFLOW_RASSYCODEX_API_KEY:-${RASSYCODEX_API_KEY:-${AIRFLOW_OPENAI_API_KEY:-}}}
-      RASSYCODEX_CHAT_MODEL: ${AIRFLOW_RASSYCODEX_CHAT_MODEL:-rassy-general}
-      RASSYCODEX_CODER_MODEL: ${AIRFLOW_RASSYCODEX_CODER_MODEL:-rassy-code-agent}
-      RASSYCODEX_EMBED_MODEL: ${AIRFLOW_RASSYCODEX_EMBED_MODEL:-rassy-embed}
-      OPENAI_API_KEY: ${AIRFLOW_RASSYCODEX_API_KEY:-${RASSYCODEX_API_KEY:-${AIRFLOW_OPENAI_API_KEY:-}}}
-      OPENAI_API_BASE: ${AIRFLOW_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://host.docker.internal:8844/v1}}
-      OPENAI_BASE_URL: ${AIRFLOW_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://host.docker.internal:8844/v1}}
-    extra_hosts:
-      - host.docker.internal:host-gateway
-    command: >-
-      bash -lc "airflow db migrate &&
-      (airflow users create
-      -u \"$$AIRFLOW_ADMIN_USERNAME\"
-      -p \"$$AIRFLOW_ADMIN_PASSWORD\"
-      -f \"$$AIRFLOW_ADMIN_FIRSTNAME\"
-      -l \"$$AIRFLOW_ADMIN_LASTNAME\"
-      -r Admin
-      -e \"$$AIRFLOW_ADMIN_EMAIL\" || true) &&
-      exec airflow webserver"
+    environment: *airflow-environment
+    command: ["airflow", "api-server", "--port", "8080"]
     x-runtipi:
       is_main: true
       internal_port: 8080
 
   scheduler:
-    image: apache/airflow:2.7.1-python3.10
+    image: runtipi-local-learning-airflow:3.4.1
+    build: .
     restart: unless-stopped
     depends_on:
       postgres:
         condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/dags:/opt/airflow/dags
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/logs:/opt/airflow/logs
       - /var/run/docker.sock:/var/run/docker.sock:ro
-    environment:
-      AIRFLOW__CORE__EXECUTOR: LocalExecutor
-      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres:5432/airflow
-      AIRFLOW__CORE__LOAD_EXAMPLES: "True"
-      RASSYCODEX_API_BASE: ${AIRFLOW_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://host.docker.internal:8844/v1}}
-      RASSYCODEX_API_KEY: ${AIRFLOW_RASSYCODEX_API_KEY:-${RASSYCODEX_API_KEY:-${AIRFLOW_OPENAI_API_KEY:-}}}
-      RASSYCODEX_CHAT_MODEL: ${AIRFLOW_RASSYCODEX_CHAT_MODEL:-rassy-general}
-      RASSYCODEX_CODER_MODEL: ${AIRFLOW_RASSYCODEX_CODER_MODEL:-rassy-code-agent}
-      RASSYCODEX_EMBED_MODEL: ${AIRFLOW_RASSYCODEX_EMBED_MODEL:-rassy-embed}
-      OPENAI_API_KEY: ${AIRFLOW_RASSYCODEX_API_KEY:-${RASSYCODEX_API_KEY:-${AIRFLOW_OPENAI_API_KEY:-}}}
-      OPENAI_API_BASE: ${AIRFLOW_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://host.docker.internal:8844/v1}}
-      OPENAI_BASE_URL: ${AIRFLOW_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://host.docker.internal:8844/v1}}
-    extra_hosts:
-      - host.docker.internal:host-gateway
-    command:
-      - airflow
-      - scheduler
+    environment: *airflow-environment
+    command: ["airflow", "scheduler"]
+
+  dag-processor:
+    image: runtipi-local-learning-airflow:3.4.1
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    volumes:
+      - ${APP_DATA_DIR}/app-data/learning-airflow/named/dags:/opt/airflow/dags
+      - ${APP_DATA_DIR}/app-data/learning-airflow/named/logs:/opt/airflow/logs
+    environment: *airflow-environment
+    command: ["airflow", "dag-processor"]
+
+  triggerer:
+    image: runtipi-local-learning-airflow:3.4.1
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    volumes:
+      - ${APP_DATA_DIR}/app-data/learning-airflow/named/dags:/opt/airflow/dags
+      - ${APP_DATA_DIR}/app-data/learning-airflow/named/logs:/opt/airflow/logs
+    environment: *airflow-environment
+    command: ["airflow", "triggerer"]
 
 x-runtipi:
   schema_version: 2

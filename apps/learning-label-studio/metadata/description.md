@@ -19,8 +19,9 @@ Label Studio from the old `learning` bundle, split into its own Runtipi app.
 - Original compose source: `/data/repos/apps/learning/docker-compose.yml`
 - Host and CSRF URLs are intentionally left override-friendly through `user-config`.
 
-## RassyCodex notes
+## RassyIntelligence notes
 
-- Label Studio receives RassyCodex OpenAI-compatible defaults for assisted annotation workflows.
-- Use `LABEL_STUDIO_RASSYCODEX_API_KEY` for the standalone gateway key.
-- The default gateway URL is `http://host.docker.internal:8844/v1`.
+- Label Studio receives the RassyIntelligence OpenAI-compatible API for assisted annotation workflows.
+- The bundled LLM backend uses the scoped `LABEL_STUDIO_RASSYINTELLIGENCE_API_KEY` and model alias `rassy-utility`.
+- The default gateway URL is `http://192.168.1.162:8844/v1`.
+- In a project, add a text labeling configuration with a `TextArea` named `prompt`, then add the model URL `http://label-studio-ml:9090` under Settings > Model and enable interactive preannotations.

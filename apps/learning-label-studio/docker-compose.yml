@@ -1,16 +1,16 @@
 services:
   db:
-    image: postgres:13
+    image: postgres:16
     restart: unless-stopped
     environment:
       POSTGRES_USER: labelstudio
       POSTGRES_PASSWORD: labelstudio
       POSTGRES_DB: labelstudio
     volumes:
-      - ${APP_DATA_DIR}/app-data/learning-label-studio/named/postgres:/var/lib/postgresql/data
+      - ${APP_DATA_DIR}/app-data/learning-label-studio/named/postgres16:/var/lib/postgresql/data
 
   labelstudio:
-    image: heartexlabs/label-studio:latest
+    image: heartexlabs/label-studio:1.23.2
     restart: unless-stopped
     depends_on:
       - db
@@ -20,20 +20,42 @@ services:
       - ${APP_DATA_DIR}/app-data/learning-label-studio/named/data:/label-studio/data
     environment:
       DATABASE_URL: postgresql://labelstudio:labelstudio@db:5432/labelstudio
+      SECRET_KEY: ${LABEL_STUDIO_SECRET_KEY:?Set the session signing secret in Runtipi app settings}
       LABEL_STUDIO_HOST: ${LABEL_STUDIO_HOST:-http://192.168.1.162:3222}
       CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-http://192.168.1.162:3222}
-      RASSYCODEX_API_BASE: ${LABEL_STUDIO_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://host.docker.internal:8844/v1}}
-      RASSYCODEX_API_KEY: ${LABEL_STUDIO_RASSYCODEX_API_KEY:-${RASSYCODEX_API_KEY:-${LABEL_STUDIO_OPENAI_API_KEY:-}}}
-      RASSYCODEX_CHAT_MODEL: ${LABEL_STUDIO_RASSYCODEX_CHAT_MODEL:-rassy-general}
-      RASSYCODEX_EMBED_MODEL: ${LABEL_STUDIO_RASSYCODEX_EMBED_MODEL:-rassy-embed}
-      OPENAI_API_KEY: ${LABEL_STUDIO_RASSYCODEX_API_KEY:-${RASSYCODEX_API_KEY:-${LABEL_STUDIO_OPENAI_API_KEY:-}}}
-      OPENAI_API_BASE: ${LABEL_STUDIO_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://host.docker.internal:8844/v1}}
-      OPENAI_BASE_URL: ${LABEL_STUDIO_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://host.docker.internal:8844/v1}}
-    extra_hosts:
-      - host.docker.internal:host-gateway
+      RASSYINTELLIGENCE_BASE_URL: ${LABEL_STUDIO_RASSYINTELLIGENCE_BASE_URL:-${LABEL_STUDIO_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://192.168.1.162:8844/v1}}}
+      RASSYINTELLIGENCE_API_KEY: ${LABEL_STUDIO_RASSYINTELLIGENCE_API_KEY:-${LABEL_STUDIO_RASSYCODEX_API_KEY:-${RASSYCODEX_API_KEY:-${LABEL_STUDIO_OPENAI_API_KEY:-}}}}
+      RASSYINTELLIGENCE_CHAT_MODEL: ${LABEL_STUDIO_RASSYINTELLIGENCE_CHAT_MODEL:-rassy-utility}
+      RASSYINTELLIGENCE_EMBED_MODEL: ${LABEL_STUDIO_RASSYINTELLIGENCE_EMBED_MODEL:-rassy-embed}
+      OPENAI_API_KEY: ${LABEL_STUDIO_RASSYINTELLIGENCE_API_KEY:-${LABEL_STUDIO_RASSYCODEX_API_KEY:-${RASSYCODEX_API_KEY:-${LABEL_STUDIO_OPENAI_API_KEY:-}}}}
+      OPENAI_API_BASE: ${LABEL_STUDIO_RASSYINTELLIGENCE_BASE_URL:-${LABEL_STUDIO_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://192.168.1.162:8844/v1}}}
+      OPENAI_BASE_URL: ${LABEL_STUDIO_RASSYINTELLIGENCE_BASE_URL:-${LABEL_STUDIO_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://192.168.1.162:8844/v1}}}
+      ML_BLOCK_LOCAL_IP: "false"
     x-runtipi:
       is_main: true
       internal_port: 8080
+
+  label-studio-ml:
+    image: heartexlabs/label-studio-ml-backend:llm-master
+    init: true
+    restart: unless-stopped
+    depends_on:
+      - labelstudio
+    environment:
+      MODEL_DIR: /data/models
+      OPENAI_PROVIDER: openai
+      OPENAI_API_KEY: ${LABEL_STUDIO_RASSYINTELLIGENCE_API_KEY:-}
+      OPENAI_BASE_URL: ${LABEL_STUDIO_RASSYINTELLIGENCE_BASE_URL:-http://192.168.1.162:8844/v1}
+      OPENAI_MODEL: ${LABEL_STUDIO_RASSYINTELLIGENCE_CHAT_MODEL:-rassy-utility}
+      USE_INTERNAL_PROMPT_TEMPLATE: "1"
+      PROMPT_PREFIX: prompt
+      NUM_RESPONSES: "1"
+      TEMPERATURE: "0.2"
+      LOG_LEVEL: INFO
+    volumes:
+      - ${APP_DATA_DIR}/app-data/learning-label-studio/named/ml-backend:/data
+    expose:
+      - "9090"
 
 x-runtipi:
   schema_version: 2

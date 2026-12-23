@@ -22,7 +22,7 @@ services:
     - db
     image: runtipi-local-tika-ocr-ingester:latest
   tika:
-    image: apache/tika:latest-full
+    image: apache/tika:4.3.0-full
     restart: unless-stopped
     x-runtipi:
       is_main: true

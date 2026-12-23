@@ -1,6 +1,6 @@
 services:
   syncthing:
-    image: syncthing/syncthing:2.0.15
+    image: syncthing/syncthing:2.2.0
     stop_grace_period: 1m
     hostname: ${SYNCTHING_HOSTNAME:-tipi}
     environment:

@@ -5,28 +5,34 @@
   "exposable": false,
   "dynamic_config": true,
   "id": "learning-airflow",
-  "description": "Apache Airflow workbench from the learning stack, split into its own Runtipi app with RassyCodex defaults for DAGs.",
-  "tipi_version": 3,
-  "version": "2.7.2-python3.10",
+  "description": "Apache Airflow 3 workbench for scheduled learning pipelines, with scoped RassyIntelligence API access.",
+  "tipi_version": 4,
+  "version": "3.4.1",
   "categories": [
     "utilities"
   ],
-  "short_desc": "Airflow workbench for RassyCodex-backed learning workflows.",
+  "short_desc": "Airflow 3 pipelines connected to RassyIntelligence.",
   "author": "https://github.com/ianras77/learning.git",
   "source": "https://github.com/ianras77/learning",
   "form_fields": [
     {
       "type": "password",
-      "label": "RassyCodex API key",
-      "required": false,
-      "env_variable": "AIRFLOW_RASSYCODEX_API_KEY"
+      "label": "RassyIntelligence API key",
+      "required": true,
+      "env_variable": "AIRFLOW_RASSYINTELLIGENCE_API_KEY"
     },
     {
       "type": "text",
-      "label": "RassyCodex base URL",
-      "default": "http://host.docker.internal:8844/v1",
+      "label": "RassyIntelligence base URL",
+      "default": "http://192.168.1.162:8844/v1",
       "required": true,
-      "env_variable": "AIRFLOW_RASSYCODEX_API_BASE"
+      "env_variable": "AIRFLOW_RASSYINTELLIGENCE_BASE_URL"
+    },
+    {
+      "type": "random",
+      "label": "Airflow API secret key",
+      "min": 32,
+      "env_variable": "AIRFLOW_API_SECRET_KEY"
     }
   ],
   "supported_architectures": [
@@ -34,5 +40,5 @@
   ],
   "no_gui": false,
   "created_at": 1774649000000,
-  "updated_at": 1780877402511
+  "updated_at": 1797995891965
 }

@@ -1,24 +1,38 @@
 {
-  "name": "Learning MinIO",
+  "name": "Learning Object Storage",
   "available": true,
   "port": 3224,
   "exposable": false,
   "dynamic_config": true,
   "id": "learning-minio",
-  "description": "MinIO object storage from the learning stack for RassyCodex learning artifacts, with console and S3 endpoints.",
-  "tipi_version": 2,
-  "version": "latest",
+  "description": "RustFS object storage for RassyIntelligence workflow artifacts, with an S3-compatible API and web console. MinIO data is migrated over S3 and the source directory is preserved.",
+  "tipi_version": 4,
+  "version": "1.1.0",
   "categories": [
     "utilities"
   ],
-  "short_desc": "Object storage for learning artifacts and RassyCodex experiment assets.",
+  "short_desc": "S3-compatible storage for workflow artifacts and experiment assets.",
   "author": "https://github.com/ianras77/learning.git",
   "source": "https://github.com/ianras77/learning",
-  "form_fields": [],
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "S3 access key",
+      "default": "learning",
+      "required": true,
+      "env_variable": "LEARNING_MINIO_ROOT_USER"
+    },
+    {
+      "type": "random",
+      "label": "S3 secret key",
+      "min": 32,
+      "env_variable": "LEARNING_MINIO_ROOT_PASSWORD"
+    }
+  ],
   "supported_architectures": [
     "amd64"
   ],
   "no_gui": false,
   "created_at": 1774649000000,
-  "updated_at": 1780877402511
+  "updated_at": 1797995891965
 }

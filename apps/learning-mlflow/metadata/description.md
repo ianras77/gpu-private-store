@@ -20,8 +20,10 @@ MLflow from the old `learning` bundle, split into its own Runtipi app.
 - Original compose source: `/data/repos/apps/learning/docker-compose.yml`
 - The tracked `mlflow` build files were restored from the repo history so the split package can build faithfully.
 
-## RassyCodex notes
+## Workflow notes
 
-- MLflow receives RassyCodex OpenAI-compatible env defaults for model evaluation and experiment logging code.
-- Use `MLFLOW_RASSYCODEX_API_KEY` for the standalone gateway key.
-- The default gateway URL is `http://host.docker.internal:8844/v1`.
+- MLflow is an experiment and artifact tracker. Workflows that call RassyIntelligence can log their parameters, metrics, and artifacts here.
+- It does not call RI itself and does not need an RI API key.
+- Its local artifact directory remains persistent under `${APP_DATA_DIR}/app-data/learning-mlflow/named/mlflow`.
+- Before startup, the package runs the required MLflow tracking database schema upgrade. The Runtipi backup must finish first.
+- New experiments use MLflow's proxied artifact endpoint backed by the persistent `/mlflow` directory.

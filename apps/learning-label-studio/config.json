@@ -5,29 +5,35 @@
   "exposable": false,
   "dynamic_config": true,
   "id": "learning-label-studio",
-  "description": "Label Studio from the learning stack, split into its own Runtipi app with RassyCodex annotation defaults.",
-  "tipi_version": 3,
-  "version": "latest",
+  "description": "Label Studio annotation workspace with scoped RassyIntelligence model access.",
+  "tipi_version": 6,
+  "version": "1.23.2",
   "categories": [
     "ai",
     "utilities"
   ],
-  "short_desc": "Label Studio annotation workspace wired for RassyCodex-assisted labeling.",
+  "short_desc": "Label Studio annotation workspace for RassyIntelligence-assisted labeling.",
   "author": "https://github.com/ianras77/learning.git",
   "source": "https://github.com/ianras77/learning",
   "form_fields": [
     {
+      "type": "random",
+      "label": "Session signing secret",
+      "min": 64,
+      "env_variable": "LABEL_STUDIO_SECRET_KEY"
+    },
+    {
       "type": "password",
-      "label": "RassyCodex API key",
-      "required": false,
-      "env_variable": "LABEL_STUDIO_RASSYCODEX_API_KEY"
+      "label": "RassyIntelligence API key",
+      "required": true,
+      "env_variable": "LABEL_STUDIO_RASSYINTELLIGENCE_API_KEY"
     },
     {
       "type": "text",
-      "label": "RassyCodex base URL",
-      "default": "http://host.docker.internal:8844/v1",
+      "label": "RassyIntelligence base URL",
+      "default": "http://192.168.1.162:8844/v1",
       "required": true,
-      "env_variable": "LABEL_STUDIO_RASSYCODEX_API_BASE"
+      "env_variable": "LABEL_STUDIO_RASSYINTELLIGENCE_BASE_URL"
     }
   ],
   "supported_architectures": [
@@ -35,5 +41,5 @@
   ],
   "no_gui": false,
   "created_at": 1774649000000,
-  "updated_at": 1780877402511
+  "updated_at": 1797995891965
 }

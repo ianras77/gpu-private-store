@@ -5,29 +5,28 @@
   "exposable": false,
   "dynamic_config": true,
   "id": "learning-mlflow",
-  "description": "MLflow tracking server from the learning stack, split into its own Runtipi app with RassyCodex experiment defaults.",
-  "tipi_version": 4,
-  "version": "2.12.3",
+  "description": "MLflow experiment tracking for RassyIntelligence-powered workflows. Point client libraries at this server to record metrics, artifacts, and model evaluations.",
+  "tipi_version": 5,
+  "version": "3.19.0",
   "categories": [
     "ai",
     "utilities"
   ],
-  "short_desc": "MLflow tracking and artifacts for RassyCodex-backed experiments.",
+  "short_desc": "Track RI-powered experiments, metrics, artifacts, and evaluations.",
   "author": "https://github.com/ianras77/learning.git",
   "source": "https://github.com/ianras77/learning",
   "form_fields": [
     {
-      "type": "password",
-      "label": "RassyCodex API key",
-      "required": false,
-      "env_variable": "MLFLOW_RASSYCODEX_API_KEY"
+      "type": "random",
+      "label": "MLflow Flask secret key",
+      "min": 32,
+      "env_variable": "LEARNING_MLFLOW_SECRET_KEY"
     },
     {
-      "type": "text",
-      "label": "RassyCodex base URL",
-      "default": "http://host.docker.internal:8844/v1",
+      "type": "password",
+      "label": "Existing MLflow admin password",
       "required": true,
-      "env_variable": "MLFLOW_RASSYCODEX_API_BASE"
+      "env_variable": "MLFLOW_ADMIN_PASSWORD"
     }
   ],
   "supported_architectures": [
@@ -35,5 +34,5 @@
   ],
   "no_gui": false,
   "created_at": 1774649000000,
-  "updated_at": 1780877402511
+  "updated_at": 1797995891965
 }

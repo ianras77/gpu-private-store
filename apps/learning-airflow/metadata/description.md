@@ -1,6 +1,6 @@
 # Learning Airflow
 
-Apache Airflow from the old `learning` bundle, split into its own Runtipi app.
+Apache Airflow 3 workbench for scheduled pipelines and learning workflows.
 
 ## Deployment stance
 
@@ -20,8 +20,9 @@ Apache Airflow from the old `learning` bundle, split into its own Runtipi app.
 - Original compose source: `/data/repos/apps/learning/docker-compose.yml`
 - Split reason: the original `learning` folder bundled several separate products that should not ship as one fake app.
 
-## RassyCodex notes
+## RassyIntelligence notes
 
-- Airflow webserver and scheduler containers receive RassyCodex OpenAI-compatible env defaults.
-- DAGs can call `http://host.docker.internal:8844/v1` with `AIRFLOW_RASSYCODEX_API_KEY`.
-- Canonical aliases are `rassy-codex` for chat/coding and `rassy-embed` for embeddings.
+- API server, scheduler, DAG processor, and triggerer receive the same scoped RI connection.
+- DAGs can call `http://192.168.1.162:8844/v1` with `AIRFLOW_RASSYINTELLIGENCE_API_KEY`.
+- Defaults are `rassy-utility` for chat, `rassy-code` for coding, and `rassy-embed` for embeddings.
+- The existing PostgreSQL metadata database is migrated by the Airflow 3 initialization service.

@@ -1,6 +1,6 @@
-# Learning MinIO
+# Learning Object Storage
 
-MinIO from the old `learning` bundle, split into its own Runtipi app.
+RustFS provides the stack's local S3-compatible object storage for experiment artifacts and workflow outputs. It keeps the existing app-data directory and exposes its S3 API on port 3225 and web console on port 3224.
 
 ## Deployment stance
 
@@ -11,7 +11,8 @@ MinIO from the old `learning` bundle, split into its own Runtipi app.
 
 ## Data notes
 
-- Object data lives in `${APP_DATA_DIR}/app-data/learning-minio/named/data`.
+- RustFS object data lives in `${APP_DATA_DIR}/app-data/learning-minio/named/rustfs-data`.
+- The previous MinIO store remains in `${APP_DATA_DIR}/app-data/learning-minio/named/data` as the migration source and is preserved after cutover.
 
 ## Migration notes
 
@@ -19,8 +20,14 @@ MinIO from the old `learning` bundle, split into its own Runtipi app.
 - Original compose source: `/data/repos/apps/learning/docker-compose.yml`
 - Split out so object storage can be managed and backed up independently from the rest of the learning stack.
 
-## RassyCodex notes
+## RassyIntelligence notes
 
-- MinIO does not call the model gateway directly.
-- It supports the RassyCodex learning stack as durable object storage for datasets, artifacts, exports, and evaluation assets.
+- Object storage does not call the model gateway directly.
+- Workflow and experiment clients can use the S3 API endpoint at port 3225 for artifacts, exports, and evaluation assets.
 - Keep credentials in `app.env` or Runtipi user config; do not bake them into the appstore package.
+
+## Migration notes
+
+- The official MinIO community Docker image is no longer published, so this package now uses RustFS.
+- MinIO objects are copied through the S3 API into a fresh RustFS store; current RustFS releases must not be pointed at the MinIO data directory.
+- Take a Runtipi backup before updating, verify bucket and object counts after the copy, then keep the MinIO source directory until client checks pass.

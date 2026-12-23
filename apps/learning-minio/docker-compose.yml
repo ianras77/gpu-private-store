@@ -1,16 +1,38 @@
 services:
+  rustfs-permissions:
+    image: alpine:3.22
+    user: "0:0"
+    restart: "no"
+    command:
+      - sh
+      - -c
+      - chown -R 10001:10001 /data
+    volumes:
+      - ${APP_DATA_DIR}/app-data/learning-minio/named/rustfs-data:/data
+
   minio:
-    image: minio/minio:latest
+    image: rustfs/rustfs:1.1.0
+    user: "10001:10001"
+    depends_on:
+      rustfs-permissions:
+        condition: service_completed_successfully
     restart: unless-stopped
     ports:
       - 3225:9000
       - 3224:9001
     volumes:
-      - ${APP_DATA_DIR}/app-data/learning-minio/named/data:/data
+      - ${APP_DATA_DIR}/app-data/learning-minio/named/rustfs-data:/data
+      - ${APP_DATA_DIR}/app-data/learning-minio/named/logs:/var/log/rustfs
     environment:
-      MINIO_ROOT_USER: ${LEARNING_MINIO_ROOT_USER:-learning}
-      MINIO_ROOT_PASSWORD: ${LEARNING_MINIO_ROOT_PASSWORD:-Mycobacteri@98}
-    command: server /data --console-address ":9001"
+      RUSTFS_ACCESS_KEY: ${LEARNING_MINIO_ROOT_USER:-learning}
+      RUSTFS_SECRET_KEY: ${LEARNING_MINIO_ROOT_PASSWORD:?Set the S3 secret key in Runtipi app settings}
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_OBS_LOGGER_LEVEL: error
+      RUSTFS_OBS_LOG_DIRECTORY: /var/log/rustfs/
+    command:
+      - /data
     x-runtipi:
       is_main: true
       internal_port: 9001

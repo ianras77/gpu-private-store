@@ -18,8 +18,8 @@ Weights & Biases Local from the old `learning` bundle, split into its own Runtip
 - Original compose source: `/data/repos/apps/learning/docker-compose.yml`
 - License and API key are intentionally expected from `user-config`, not baked into the shared store package.
 
-## RassyCodex notes
+## Workflow notes
 
-- W&B Local receives RassyCodex OpenAI-compatible env defaults for experiment agents and evaluation jobs.
-- Use `WANDB_RASSYCODEX_API_KEY` for the standalone gateway key.
-- The default gateway URL is `http://host.docker.internal:8844/v1`.
+- W&B Local is an experiment dashboard. Workflows that call RassyIntelligence can log runs and metrics here.
+- It does not call RI itself and does not need an RI API key.
+- Provide the W&B Local license and API key through its app environment to enable licensed use.

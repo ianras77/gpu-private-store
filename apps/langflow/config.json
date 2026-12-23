@@ -5,14 +5,14 @@
   "exposable": false,
   "dynamic_config": true,
   "id": "langflow",
-  "description": "Langflow exposes a primary web interface with persistent supporting data services and RassyCodex defaults.",
-  "tipi_version": 3,
-  "version": "latest-runtipi2",
+  "description": "Langflow exposes a persistent visual workflow builder with scoped RassyIntelligence API access.",
+  "tipi_version": 4,
+  "version": "1.14.0",
   "categories": [
     "ai",
     "utilities"
   ],
-  "short_desc": "Langflow with Postgres, Redis, and RassyCodex model defaults.",
+  "short_desc": "Langflow with Postgres, Redis, and RassyIntelligence model defaults.",
   "author": "https://github.com/ianras77/langflow.git",
   "source": "https://github.com/ianras77/langflow",
   "form_fields": [
@@ -37,16 +37,16 @@
     },
     {
       "type": "password",
-      "label": "RassyCodex API key",
-      "required": false,
-      "env_variable": "LANGFLOW_RASSYCODEX_API_KEY"
+      "label": "RassyIntelligence API key",
+      "required": true,
+      "env_variable": "LANGFLOW_RASSYINTELLIGENCE_API_KEY"
     },
     {
       "type": "text",
-      "label": "RassyCodex base URL",
-      "default": "http://host.docker.internal:8844/v1",
+      "label": "RassyIntelligence base URL",
+      "default": "http://192.168.1.162:8844/v1",
       "required": true,
-      "env_variable": "LANGFLOW_RASSYCODEX_API_BASE"
+      "env_variable": "LANGFLOW_RASSYINTELLIGENCE_BASE_URL"
     }
   ],
   "supported_architectures": [
@@ -54,5 +54,5 @@
   ],
   "no_gui": false,
   "created_at": 1774316487166,
-  "updated_at": 1780877402511
+  "updated_at": 1797995891965
 }

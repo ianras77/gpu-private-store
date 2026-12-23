@@ -17,21 +17,42 @@ services:
       timeout: 5s
       retries: 5
 
+  mlflow-init:
+    build:
+      context: ./mlflow
+      dockerfile: Dockerfile
+    image: runtipi-local-learning-mlflow:3.19.0
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      MLFLOW_AUTH_DATABASE_URI: postgresql+psycopg2://postgres:postgres@postgres:5432/mlflowauth
+      MLFLOW_ADMIN_USERNAME: ${MLFLOW_ADMIN_USERNAME:-ian}
+      MLFLOW_ADMIN_PASSWORD: ${MLFLOW_ADMIN_PASSWORD:?Set the existing MLflow admin password in app settings}
+      MLFLOW_DEFAULT_PERMISSION: ${MLFLOW_DEFAULT_PERMISSION:-READ}
+    command:
+      - db
+      - upgrade
+      - postgresql+psycopg2://mlflow:mlflow@postgres:5432/mlflow
+
   mlflow:
     build:
       context: ./mlflow
       dockerfile: Dockerfile
-    image: runtipi-local-learning-mlflow:latest
+    image: runtipi-local-learning-mlflow:3.19.0
     restart: unless-stopped
     depends_on:
       postgres:
         condition: service_healthy
+      mlflow-init:
+        condition: service_completed_successfully
     ports:
       - 3221:5000
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-mlflow/named/mlflow:/mlflow
     environment:
-      MLFLOW_FLASK_SERVER_SECRET_KEY: ${LEARNING_MLFLOW_SECRET_KEY:-Mycobacteri@98}
+      MLFLOW_FLASK_SERVER_SECRET_KEY: ${LEARNING_MLFLOW_SECRET_KEY:?Set the MLflow Flask secret key in app settings}
       MLFLOW_BACKEND_STORE_URI: postgresql+psycopg2://mlflow:mlflow@postgres:5432/mlflow
       MLFLOW_ARTIFACT_ROOT: /mlflow
       MLFLOW_AUTH_CONFIG_PATH: /tmp/basic_auth.ini
@@ -39,19 +60,12 @@ services:
       MLFLOW_ADMIN_USERNAME: ${MLFLOW_ADMIN_USERNAME:-ian}
       MLFLOW_ADMIN_PASSWORD: ${MLFLOW_ADMIN_PASSWORD:-Mycobacteri@98}
       MLFLOW_DEFAULT_PERMISSION: ${MLFLOW_DEFAULT_PERMISSION:-READ}
-      RASSYCODEX_API_BASE: ${MLFLOW_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://host.docker.internal:8844/v1}}
-      RASSYCODEX_API_KEY: ${MLFLOW_RASSYCODEX_API_KEY:-${RASSYCODEX_API_KEY:-${MLFLOW_OPENAI_API_KEY:-}}}
-      RASSYCODEX_CHAT_MODEL: ${MLFLOW_RASSYCODEX_CHAT_MODEL:-rassy-general}
-      RASSYCODEX_EMBED_MODEL: ${MLFLOW_RASSYCODEX_EMBED_MODEL:-rassy-embed}
-      OPENAI_API_KEY: ${MLFLOW_RASSYCODEX_API_KEY:-${RASSYCODEX_API_KEY:-${MLFLOW_OPENAI_API_KEY:-}}}
-      OPENAI_API_BASE: ${MLFLOW_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://host.docker.internal:8844/v1}}
-      OPENAI_BASE_URL: ${MLFLOW_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://host.docker.internal:8844/v1}}
-    extra_hosts:
-      - host.docker.internal:host-gateway
     command:
       - server
       - --host=0.0.0.0
       - --port=5000
+      - --backend-store-uri=postgresql+psycopg2://mlflow:mlflow@postgres:5432/mlflow
+      - --artifacts-destination=file:///mlflow
       - --app-name=basic-auth
       - --workers=1
     x-runtipi:

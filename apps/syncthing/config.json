@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "syncthing",
   "description": "Peer-to-peer file synchronization between your devices. In this store it syncs directly into /media/data so companion apps can consume shared media and content.",
-  "tipi_version": 1,
-  "version": "2.0.15",
+  "tipi_version": 2,
+  "version": "2.2.0",
   "categories": [
     "data",
     "utilities"
@@ -31,5 +31,5 @@
   ],
   "no_gui": false,
   "created_at": 1691943801422,
-  "updated_at": 1772688019542
+  "updated_at": 1797995891965
 }

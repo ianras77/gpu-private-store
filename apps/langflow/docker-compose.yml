@@ -1,6 +1,6 @@
 services:
   langflow:
-    image: langflowai/langflow:latest
+    image: langflowai/langflow:1.14.0
     restart: unless-stopped
     depends_on:
     - postgres
@@ -18,14 +18,14 @@ services:
       LANGFLOW_REDIS_DB: '0'
       LANGFLOW_REDIS_CACHE_EXPIRE: '3600'
       LANGFLOW_CONFIG_DIR: /config
-      RASSYCODEX_API_BASE: ${LANGFLOW_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://host.docker.internal:8844/v1}}
-      RASSYCODEX_API_KEY: ${LANGFLOW_RASSYCODEX_API_KEY:-${RASSYCODEX_API_KEY:-${LANGFLOW_OPENAI_API_KEY:-}}}
-      RASSYCODEX_CHAT_MODEL: ${LANGFLOW_RASSYCODEX_CHAT_MODEL:-rassy-codex}
-      RASSYCODEX_CODER_MODEL: ${LANGFLOW_RASSYCODEX_CODER_MODEL:-rassy-codex}
-      RASSYCODEX_EMBED_MODEL: ${LANGFLOW_RASSYCODEX_EMBED_MODEL:-rassy-embed}
-      OPENAI_API_KEY: ${LANGFLOW_RASSYCODEX_API_KEY:-${RASSYCODEX_API_KEY:-${LANGFLOW_OPENAI_API_KEY:-}}}
-      OPENAI_API_BASE: ${LANGFLOW_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://host.docker.internal:8844/v1}}
-      OPENAI_BASE_URL: ${LANGFLOW_RASSYCODEX_API_BASE:-${RASSYCODEX_API_BASE:-http://host.docker.internal:8844/v1}}
+      RASSYINTELLIGENCE_BASE_URL: ${LANGFLOW_RASSYINTELLIGENCE_BASE_URL:-http://192.168.1.162:8844/v1}
+      RASSYINTELLIGENCE_API_KEY: ${LANGFLOW_RASSYINTELLIGENCE_API_KEY:-}
+      RASSYINTELLIGENCE_CHAT_MODEL: ${LANGFLOW_RASSYINTELLIGENCE_CHAT_MODEL:-rassy-fast}
+      RASSYINTELLIGENCE_CODER_MODEL: ${LANGFLOW_RASSYINTELLIGENCE_CODER_MODEL:-rassy-code}
+      RASSYINTELLIGENCE_EMBED_MODEL: ${LANGFLOW_RASSYINTELLIGENCE_EMBED_MODEL:-rassy-embed}
+      OPENAI_API_KEY: ${LANGFLOW_RASSYINTELLIGENCE_API_KEY:-}
+      OPENAI_API_BASE: ${LANGFLOW_RASSYINTELLIGENCE_BASE_URL:-http://192.168.1.162:8844/v1}
+      OPENAI_BASE_URL: ${LANGFLOW_RASSYINTELLIGENCE_BASE_URL:-http://192.168.1.162:8844/v1}
     command:
     - langflow
     - run
@@ -36,8 +36,6 @@ services:
     volumes:
     - ${APP_DATA_DIR}/app-data/langflow/bind/langflow-data:/config
     - ${APP_DATA_DIR}/app-data/langflow/bind/custom-components:/app/custom_components:ro
-    extra_hosts:
-    - host.docker.internal:host-gateway
     networks:
     - langflow_net
     x-runtipi:
