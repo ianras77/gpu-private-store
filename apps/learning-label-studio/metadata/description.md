@@ -8,6 +8,7 @@ Private Label Studio workspace for RI chat comparison, retrieval relevance, and 
 - Label Studio data and PostgreSQL both use named Runtipi app-data paths.
 - Generated RI speech samples are served from Airflow's named persistent `ri-media` folder, mounted read-only.
 - Six interactive chat assistants are available inside the Runtipi app network.
+- All six use deterministic sampling and a 512-token output cap supported by each RI lane.
 
 ## RI review workflow
 

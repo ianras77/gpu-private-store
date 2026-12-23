@@ -29,7 +29,7 @@ After completing reviews, trigger `ri_export_all_model_reviews_to_wandb`. It wri
 
 Each all-model run is grouped by a unique suite ID and uses the `ri-all-model-quality-suite` job type. The `model_sweep/measurements` table has one row per capability check and records status, latency, token counts, output size, result counts, scores, route metadata, request ID, and audio size. Compare runs by model alias, capability, success rate, latency, and review outcomes.
 
-The default local project is `ri-workbench/ri-quality-lab`. W&B is reachable from the Runtipi host at port `3221`; from Airflow, the configured internal URL is `http://wandb:8080`.
+The default local project is `ri-workbench/ri-quality-lab`. W&B is reachable from the Runtipi host at port `3226`; from Airflow, the configured internal URL is `http://wandb:8080`.
 
 ## RI credential boundaries
 
