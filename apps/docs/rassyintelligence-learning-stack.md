@@ -9,6 +9,14 @@ This guide describes how the learning apps work together on the secondary Runtip
 - Default aliases: `rassy-fast` for interactive chat, `rassy-utility` for annotation and general workflow tasks, `rassy-code` for code tasks, and `rassy-embed` for embeddings.
 - Keys are scoped to only the aliases and endpoint groups each app uses. Rotate them independently.
 
+| Client | Allowed model aliases | Suggested use |
+| --- | --- | --- |
+| Langflow | `rassy-fast`, `rassy-utility`, `rassy-intelligence`, `rassy-code`, `rassy-embed` | Visual flows, chat, code, and embeddings |
+| Label Studio | `rassy-utility` | Interactive annotation assistance |
+| Airflow | `rassy-utility`, `rassy-code`, `rassy-embed` | Scheduled pipeline tasks |
+
+All three clients use the same RI base URL with separate app-scoped keys. Their catalog and a small chat request were verified from inside the running containers.
+
 ## App roles
 
 | App | Role in the workflow | RI connection |
@@ -37,6 +45,13 @@ This guide describes how the learning apps work together on the secondary Runtip
 | Langflow | 7860 |
 | Tika | 8088 through Runtipi routing |
 | Syncthing | 3230 |
+
+## Workflow service endpoints
+
+- RustFS S3 API: `http://minio:9000` from the shared Runtipi app network; `http://192.168.1.162:3225` from LAN clients. The current buckets are `books`, `mlflow`, and `vector-ingest`.
+- MLflow tracking: `http://mlflow:5000` from workflow containers; `http://192.168.1.162:3221` from the LAN. The server uses Basic Auth and stores artifacts in the RustFS `mlflow` bucket.
+- Tika extraction: `http://tika:9998` from workflow containers; `http://192.168.1.162:8088` from the LAN.
+- Qdrant: `http://192.168.1.162:3223` from Langflow or Airflow containers. It is a separate Compose stack, has no Runtipi app row, and currently has no collections.
 
 ## Data and access
 
