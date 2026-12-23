@@ -74,6 +74,7 @@ services:
       - --artifacts-destination=file:///mlflow
       - --app-name=basic-auth
       - --workers=1
+      - --allowed-hosts=mlflow:5000,localhost:*,127.0.0.1:*,192.168.1.162:3221
     x-runtipi:
       is_main: true
       internal_port: 5000
