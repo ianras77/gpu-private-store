@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "learning-label-studio",
   "description": "Label Studio annotation workspace with scoped RassyIntelligence model access.",
-  "tipi_version": 11,
+  "tipi_version": 12,
   "version": "1.23.2",
   "categories": [
     "ai",

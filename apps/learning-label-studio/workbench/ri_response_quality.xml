@@ -5,6 +5,8 @@
   </Style>
 
   <Header value="RI response quality review" size="4" />
+  <Header value="Source text for RI assistants" />
+  <Text name="source_text" value="$text" />
   <Text name="prompt_object" value="$prompt" />
   <Header value="Reference and context" />
   <Text name="context" value="$context" />
@@ -55,8 +57,8 @@
     </Choices>
 
     <Header value="Ask RI for a third draft (optional)" />
-    <TextArea name="prompt" toName="prompt_object" rows="3" editable="true" maxSubmissions="1" showSubmitButton="false" placeholder="Example: Write a concise answer and cite only the supplied context." />
-    <TextArea name="response" toName="prompt_object" rows="6" editable="true" maxSubmissions="1" placeholder="Request an RI suggestion from the model panel." />
+    <TextArea name="prompt" toName="source_text" rows="3" editable="true" maxSubmissions="1" showSubmitButton="false" placeholder="Example: Write a concise answer and cite only the supplied context." />
+    <TextArea name="response" toName="source_text" rows="6" editable="true" maxSubmissions="1" placeholder="Request an RI suggestion from the model panel." />
 
     <Header value="Your corrected answer (optional)" />
     <TextArea name="corrected_answer" toName="prompt_object" rows="5" maxSubmissions="1" />

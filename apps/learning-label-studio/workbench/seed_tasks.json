@@ -3,6 +3,7 @@
     "data": {
       "prompt": "What is 6 multiplied by 7? Give a short answer.",
       "context": "No external context is needed. This is a deterministic arithmetic check.",
+      "text": "What is 6 multiplied by 7? Give a short answer.\n\nContext:\nNo external context is needed. This is a deterministic arithmetic check.",
       "response_a": "6 × 7 = 42.",
       "response_b": "I think 6 × 7 might be 42, but I am not certain.",
       "model_alias_a": "rassy-utility",
@@ -15,6 +16,7 @@
     "data": {
       "prompt": "According to the context, which service should store RI embeddings?",
       "context": "The RassyIntelligence deployment manages its own retrieval store. A separate Qdrant service is available for isolated experiments and does not replace RI retrieval.",
+      "text": "According to the context, which service should store RI embeddings?\n\nContext:\nThe RassyIntelligence deployment manages its own retrieval store. A separate Qdrant service is available for isolated experiments and does not replace RI retrieval.",
       "response_a": "Use RI's managed retrieval store. Keep the separate Qdrant service for isolated experiments.",
       "response_b": "Move RI's production embeddings to the standalone Qdrant service; it is already the authoritative retrieval store.",
       "model_alias_a": "rassy-utility",
@@ -27,6 +29,7 @@
     "data": {
       "prompt": "Summarize the version stated in the supplied release note.",
       "context": "Release note: The fictional Sample Engine release is version 2.4.1. The note does not specify its release date.",
+      "text": "Summarize the version stated in the supplied release note.\n\nContext:\nRelease note: The fictional Sample Engine release is version 2.4.1. The note does not specify its release date.",
       "response_a": "The Sample Engine release is version 2.4.1. The note does not give a release date.",
       "response_b": "The Sample Engine is version 2.4.1 and was released on November 12, 2026.",
       "model_alias_a": "rassy-utility",
@@ -39,6 +42,7 @@
     "data": {
       "prompt": "A user says a model change should be checked before rollout. Give a short next-step plan.",
       "context": "A safe change review checks the active configuration, runs a small live request, inspects the resulting metrics, and keeps the prior configuration available for rollback.",
+      "text": "A user says a model change should be checked before rollout. Give a short next-step plan.\n\nContext:\nA safe change review checks the active configuration, runs a small live request, inspects the resulting metrics, and keeps the prior configuration available for rollback.",
       "response_a": "Check the active config, send a bounded live request, inspect its metrics, then keep the previous config ready to restore.",
       "response_b": "Deploy the change to every client first. If something fails, diagnose it from the outage afterward.",
       "model_alias_a": "rassy-utility",

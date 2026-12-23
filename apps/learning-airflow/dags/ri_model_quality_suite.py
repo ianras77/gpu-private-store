@@ -335,6 +335,7 @@ def ri_all_model_quality_suite():
                 if candidate:
                     chat_tasks.append({"data": {
                         "prompt": case["prompt"], "context": case["context"],
+                        "text": f"{case['prompt']}\n\nContext:\n{case['context']}",
                         "response_a": baseline_answer, "response_b": candidate,
                         "model_alias": alias, "model_alias_a": baseline, "model_alias_b": alias,
                         "run_id": run.id, "suite_id": suite_id, "case_id": case["case_id"],
