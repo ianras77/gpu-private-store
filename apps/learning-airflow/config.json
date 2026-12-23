@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "learning-airflow",
   "description": "Apache Airflow 3 workbench for scheduled learning pipelines, with scoped RassyIntelligence API access.",
-  "tipi_version": 7,
+  "tipi_version": 8,
   "version": "3.4.1",
   "categories": [
     "utilities"

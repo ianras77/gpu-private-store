@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "learning-minio",
   "description": "RustFS object storage for RassyIntelligence workflow artifacts, with an S3-compatible API and web console. MinIO data is migrated over S3 and the source directory is preserved.",
-  "tipi_version": 4,
+  "tipi_version": 5,
   "version": "1.1.0",
   "categories": [
     "utilities"

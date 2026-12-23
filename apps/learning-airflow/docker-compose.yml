@@ -21,6 +21,8 @@ services:
       context: .
       network: host
     restart: "no"
+    labels:
+      runtipi.managed: "false"
     depends_on:
       postgres:
         condition: service_healthy

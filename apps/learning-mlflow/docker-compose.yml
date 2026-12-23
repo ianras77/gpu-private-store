@@ -25,6 +25,8 @@ services:
     image: runtipi-local-learning-mlflow:3.19.0
     pull_policy: build
     restart: "no"
+    labels:
+      runtipi.managed: "false"
     depends_on:
       postgres:
         condition: service_healthy
