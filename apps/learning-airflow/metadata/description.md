@@ -1,28 +1,21 @@
 # Learning Airflow
 
-Apache Airflow 3 workbench for scheduled pipelines and learning workflows.
+Apache Airflow 3 workbench for manually triggered RI checks and review pipelines.
 
-## Deployment stance
+## Deployment
 
-- Internal-first service for DAG orchestration and scheduled workflows on the secondary node.
 - Main host port: `3220`.
-- The primary public edge remains `192.168.1.57`.
+- DAGs, logs, and metadata live in named Runtipi app-data paths.
+- The API server, scheduler, DAG processor, and triggerer receive the app-scoped RI connection.
 
-## Data notes
+## Ready workflows
 
-- DAGs live in `${APP_DATA_DIR}/app-data/learning-airflow/named/dags`.
-- Logs live in `${APP_DATA_DIR}/app-data/learning-airflow/named/logs`.
-- Metadata storage lives in `${APP_DATA_DIR}/app-data/learning-airflow/named/postgres`.
+- `ri_quality_workbench_smoke` sends one bounded `rassy-utility` request and records status, latency, token counts, and model alias in W&B Local and MLflow.
+- `labelstudio_review_labels_to_wandb` exports completed categorical human labels and ratings into a W&B Table.
+- Both DAGs are manual by default. Prompt, response, correction, and review-note text are not logged by the supplied workflows.
+- The W&B and Label Studio service URLs and scoped credentials come from private Runtipi app settings.
 
-## Migration notes
+## RI connection
 
-- Source repo: `/data/repos/apps/learning`
-- Original compose source: `/data/repos/apps/learning/docker-compose.yml`
-- Split reason: the original `learning` folder bundled several separate products that should not ship as one fake app.
-
-## RassyIntelligence notes
-
-- API server, scheduler, DAG processor, and triggerer receive the same scoped RI connection.
-- DAGs can call `http://192.168.1.162:8844/v1` with `AIRFLOW_RASSYINTELLIGENCE_API_KEY`.
-- Defaults are `rassy-utility` for chat, `rassy-code` for coding, and `rassy-embed` for embeddings.
-- The existing PostgreSQL metadata database is migrated by the Airflow 3 initialization service.
+- Default API base URL: `http://192.168.1.162:8844/v1`.
+- Chat, code, and embedding aliases are configured separately so each workflow can use the smallest suitable lane.

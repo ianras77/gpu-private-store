@@ -1,25 +1,16 @@
 # Learning W&B
 
-Weights & Biases Local from the old `learning` bundle, split into its own Runtipi app.
+Private Weights & Biases Local dashboard for RI experiments, operational checks, and human review results.
 
-## Deployment stance
+## Deployment
 
-- Internal-first experiment dashboard on the secondary node.
 - Main host port: `3226`.
-- The primary public edge remains `192.168.1.57`.
+- Persistent W&B server data is stored in named Runtipi app-data volumes.
+- W&B does not call RI; individual workflow clients use their own scoped RI keys and report results here.
 
-## Data notes
+## RI quality workbench
 
-- Persisted W&B env data lives in `${APP_DATA_DIR}/app-data/learning-wandb/named/env`.
-
-## Migration notes
-
-- Source repo: `/data/repos/apps/learning`
-- Original compose source: `/data/repos/apps/learning/docker-compose.yml`
-- License and API key are intentionally expected from `user-config`, not baked into the shared store package.
-
-## Workflow notes
-
-- W&B Local is an experiment dashboard. Workflows that call RassyIntelligence can log runs and metrics here.
-- It does not call RI itself and does not need an RI API key.
-- Provide the W&B Local license and API key through its app environment to enable licensed use.
+- The starter entity is `ri-workbench` and the starter project is `ri-quality-lab`.
+- Airflow logs bounded health and performance metrics to this project.
+- Completed Label Studio reviews can be exported as a categorical-label Table, with task text omitted by default.
+- Use a distinct W&B API key for each automated client. Airflow's key stays in its private app settings.

@@ -48,7 +48,18 @@ services:
       OPENAI_API_KEY: ${AIRFLOW_RASSYINTELLIGENCE_API_KEY:-}
       OPENAI_API_BASE: ${AIRFLOW_RASSYINTELLIGENCE_BASE_URL:-http://192.168.1.162:8844/v1}
       OPENAI_BASE_URL: ${AIRFLOW_RASSYINTELLIGENCE_BASE_URL:-http://192.168.1.162:8844/v1}
-    command: ["airflow", "db", "migrate"]
+      AIRFLOW_WANDB_API_KEY: ${AIRFLOW_WANDB_API_KEY:-}
+      WANDB_BASE_URL: ${AIRFLOW_WANDB_BASE_URL:-http://wandb:8080}
+      WANDB_ENTITY: ${AIRFLOW_WANDB_ENTITY:-ri-workbench}
+      WANDB_PROJECT: ${AIRFLOW_WANDB_PROJECT:-ri-quality-lab}
+      AIRFLOW_LABEL_STUDIO_API_URL: ${AIRFLOW_LABEL_STUDIO_API_URL:-http://labelstudio:8080}
+      AIRFLOW_LABEL_STUDIO_API_TOKEN: ${AIRFLOW_LABEL_STUDIO_API_TOKEN:-}
+      AIRFLOW_LABEL_STUDIO_PROJECT_ID: ${AIRFLOW_LABEL_STUDIO_PROJECT_ID:-}
+      MLFLOW_TRACKING_URI: ${AIRFLOW_MLFLOW_TRACKING_URI:-http://mlflow:5000}
+      MLFLOW_TRACKING_USERNAME: ${AIRFLOW_MLFLOW_TRACKING_USERNAME:-}
+      MLFLOW_TRACKING_PASSWORD: ${AIRFLOW_MLFLOW_TRACKING_PASSWORD:-}
+      AIRFLOW_MLFLOW_EXPERIMENT_NAME: ${AIRFLOW_MLFLOW_EXPERIMENT_NAME:-Rassy Airflow}
+    command: ["bash", "-ec", "install -m 0644 /opt/airflow/packaged-dags/ri_quality_workbench.py /opt/airflow/dags/ri_quality_workbench.py && airflow db migrate"]
 
   airflow:
     image: runtipi-local-learning-airflow:3.4.1
@@ -67,7 +78,6 @@ services:
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/dags:/opt/airflow/dags
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/logs:/opt/airflow/logs
-      - /var/run/docker.sock:/var/run/docker.sock:ro
     environment: *airflow-environment
     command: ["airflow", "api-server", "--port", "8080"]
     x-runtipi:
@@ -89,7 +99,6 @@ services:
     volumes:
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/dags:/opt/airflow/dags
       - ${APP_DATA_DIR}/app-data/learning-airflow/named/logs:/opt/airflow/logs
-      - /var/run/docker.sock:/var/run/docker.sock:ro
     environment: *airflow-environment
     command: ["airflow", "scheduler"]
 

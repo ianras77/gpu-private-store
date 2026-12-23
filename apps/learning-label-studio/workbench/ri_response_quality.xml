@@ -1,0 +1,50 @@
+<View>
+  <Style>
+    .candidate { padding: 14px; border: 1px solid #d7dce5; border-radius: 8px; white-space: pre-wrap; }
+    .review-section { margin-top: 18px; }
+  </Style>
+
+  <Header value="RI response quality review" size="4" />
+  <Text name="prompt_object" value="$prompt" />
+  <Header value="Reference and context" />
+  <Text name="context" value="$context" />
+
+  <Header value="Candidate A" />
+  <View className="candidate"><Text name="response_a" value="$response_a" /></View>
+  <Header value="Candidate B" />
+  <View className="candidate"><Text name="response_b" value="$response_b" /></View>
+
+  <View className="review-section">
+    <Header value="Which answer should RI prefer?" />
+    <Choices name="preferred" toName="prompt_object" choice="single" showInline="true" required="true">
+      <Choice value="A" />
+      <Choice value="B" />
+      <Choice value="Tie" />
+      <Choice value="Both poor" />
+    </Choices>
+
+    <Header value="Rate each answer" />
+    <Rating name="helpfulness" toName="prompt_object" maxRating="5" required="true" />
+    <Rating name="factuality" toName="prompt_object" maxRating="5" required="true" />
+
+    <Header value="What needs attention?" />
+    <Choices name="issues" toName="prompt_object" choice="multiple" showInline="true">
+      <Choice value="Unsupported claim" />
+      <Choice value="Missed context" />
+      <Choice value="Instruction missed" />
+      <Choice value="Incomplete" />
+      <Choice value="Too verbose" />
+      <Choice value="Unsafe or overconfident" />
+      <Choice value="No issue" />
+    </Choices>
+
+    <Header value="Ask RI for a third draft (optional)" />
+    <TextArea name="prompt" toName="prompt_object" rows="3" editable="true" maxSubmissions="1" showSubmitButton="false" placeholder="Example: Write a concise answer and cite only the supplied context." />
+    <TextArea name="response" toName="prompt_object" rows="6" editable="true" maxSubmissions="1" placeholder="Request an RI suggestion from the model panel." />
+
+    <Header value="Your corrected answer (optional)" />
+    <TextArea name="corrected_answer" toName="prompt_object" rows="5" maxSubmissions="1" />
+    <Header value="Reviewer notes (optional)" />
+    <TextArea name="review_notes" toName="prompt_object" rows="3" maxSubmissions="1" />
+  </View>
+</View>

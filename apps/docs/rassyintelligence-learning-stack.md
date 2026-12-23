@@ -2,6 +2,18 @@
 
 This guide describes how the learning apps work together on the secondary Runtipi node.
 
+## Start here
+
+The workbench is ready for a short, repeatable loop: run a bounded RI check, compare real answers in Label Studio, then review trends and completed labels in W&B.
+
+1. Open [Airflow](http://192.168.1.162:3220) and trigger `ri_quality_workbench_smoke`. It asks `rassy-utility` for one deterministic answer and records status, latency, token counts, and model alias in W&B Local and MLflow.
+2. Open [Label Studio](http://192.168.1.162:3222) and use the **RI Response Quality Lab** project. Four synthetic examples are included so the full review loop is ready without uploading private data.
+3. In Label Studio, compare candidates A and B, rate helpfulness and factuality, select issue categories, and optionally ask the connected RI model for a third draft.
+4. After completing reviews, trigger `labelstudio_review_labels_to_wandb` in Airflow. It writes categorical labels and ratings to a W&B Table. It leaves prompts, answers, corrections, and reviewer notes out of that export.
+5. Open the [W&B RI quality project](http://192.168.1.162:3226/ri-workbench/ri-quality-lab) to compare runs and review label-export tables. The initial project includes a verified RI smoke run and a small synthetic seed table.
+
+The W&B owner login and generated password are stored in `/data/runtipi/backups/gpu-private-store/learning-wandb/owner-credentials.txt` with owner-only permissions. Airflow uses a separate W&B API key with only the permissions needed to log runs.
+
 ## RassyIntelligence connection
 
 - Base URL: `http://192.168.1.162:8844/v1`
@@ -54,6 +66,38 @@ All three clients use the same RI base URL with separate app-scoped keys. Their 
 - Tika extraction: `http://tika:9998` from workflow containers; `http://192.168.1.162:8088` from the LAN.
 - Qdrant: `http://192.168.1.162:3223` from Langflow or Airflow containers. It is a separate Compose stack, has no Runtipi app row, and currently has no collections.
 
+## W&B and Label Studio workbench
+
+### W&B Local
+
+- Entity: `ri-workbench`
+- Project: `ri-quality-lab`
+- Main run groups: `ri-quality-smoke` and `labelstudio-review-export`
+- The Airflow smoke workflow writes only operational metrics and the RI model alias. It does not log user prompts or generated answer text.
+- To explore the project, use the run table to filter by job type, open a run to inspect metric history and configuration, and compare multiple runs after changing one RI setting at a time.
+- The W&B API key used by Airflow is stored only in Airflow's private `app.env`. Create a separate key for any new client rather than reusing the Airflow key.
+
+### Label Studio
+
+The **RI Response Quality Lab** project uses a pairwise review form. Reviewers choose A, B, Tie, or Both poor; rate helpfulness and factuality; mark common issue types; and can write a corrected answer or private review note. The **Ask RI for a third draft** box uses the bundled model backend at `http://label-studio-ml:9090` with the `rassy-utility` alias. Treat model suggestions as drafts and make the human label the source of truth.
+
+For a useful first pass, review the four synthetic seed tasks and record why one candidate is better. Then add an explicitly approved dataset through the Label Studio project import screen. Keep source material and personal data out of W&B exports unless you deliberately change the Airflow export policy.
+
+The Airflow export includes the task ID, RI model alias, run ID, preference, ratings, and issue categories. It does not include the source prompt, context, candidate answers, corrections, or reviewer notes.
+
+## Use the remaining apps
+
+| App | A practical next use |
+| --- | --- |
+| Langflow | Build a visual flow against `rassy-fast` or `rassy-utility`; keep each flow's RI key scoped to the aliases it needs. |
+| Airflow | Run the two manual workbench DAGs, then add only reviewed, repeatable operations as additional DAGs. |
+| MLflow | Compare run metrics and parameters under the `Rassy Airflow` experiment; use its artifact links for files stored in RustFS. |
+| RustFS | Store versioned workflow artifacts in the existing `mlflow` bucket. Keep credentials in each client's private app settings. |
+| Syncthing | Sync source files into the shared Runtipi media area, then select the exact files to process. |
+| Tika | Extract text and metadata from an approved file before a human checks it. Extraction does not grant RI permission to ingest it. |
+| Qdrant | Use only for isolated vector experiments. RI production retrieval remains in RI's managed store. |
+| Beszel | Watch this node and its container health while running larger annotation or workflow batches. |
+
 ## Data and access
 
 - App databases, authored projects, uploads, and logs remain under their named Runtipi app-data paths.
@@ -61,7 +105,5 @@ All three clients use the same RI base URL with separate app-scoped keys. Their 
 - No file is sent to RI automatically. Retrieval ingestion requires an approved corpus and source grant in RI.
 - Keep the web interfaces private to the LAN unless a deliberate route and authentication policy are configured.
 - W&B Local requires its own license and API key. MLflow and W&B credentials are separate from RI credentials.
-
-## Label Studio model setup
-
-The bundled Label Studio model backend is available inside the app network at `http://label-studio-ml:9090`. For a text project, add a `TextArea` named `prompt` to the labeling configuration, then open **Settings > Model**, connect that backend, and enable interactive preannotations. The model will run only when an annotator requests a response or a configured prediction action runs.
+- Airflow and Label Studio secrets are stored in owner-only Runtipi app settings. Do not paste API keys into task data, project notes, or W&B run configuration.
+- Back up Label Studio's PostgreSQL data and W&B's named volumes before database or server upgrades. The app data and password backup files remain private to the host owner.

@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "learning-airflow",
   "description": "Apache Airflow 3 workbench for scheduled learning pipelines, with scoped RassyIntelligence API access.",
-  "tipi_version": 8,
+  "tipi_version": 9,
   "version": "3.4.1",
   "categories": [
     "utilities"
@@ -33,6 +33,66 @@
       "label": "Airflow API secret key",
       "min": 32,
       "env_variable": "AIRFLOW_API_SECRET_KEY"
+    },
+    {
+      "type": "password",
+      "label": "W&B Local API key",
+      "required": true,
+      "env_variable": "AIRFLOW_WANDB_API_KEY"
+    },
+    {
+      "type": "text",
+      "label": "W&B Local URL",
+      "default": "http://wandb:8080",
+      "required": true,
+      "env_variable": "AIRFLOW_WANDB_BASE_URL"
+    },
+    {
+      "type": "text",
+      "label": "W&B entity",
+      "default": "ri-workbench",
+      "required": true,
+      "env_variable": "AIRFLOW_WANDB_ENTITY"
+    },
+    {
+      "type": "text",
+      "label": "W&B project",
+      "default": "ri-quality-lab",
+      "required": true,
+      "env_variable": "AIRFLOW_WANDB_PROJECT"
+    },
+    {
+      "type": "text",
+      "label": "Label Studio URL",
+      "default": "http://labelstudio:8080",
+      "required": true,
+      "env_variable": "AIRFLOW_LABEL_STUDIO_API_URL"
+    },
+    {
+      "type": "password",
+      "label": "Label Studio access token",
+      "required": false,
+      "env_variable": "AIRFLOW_LABEL_STUDIO_API_TOKEN"
+    },
+    {
+      "type": "text",
+      "label": "Label Studio project ID",
+      "required": false,
+      "env_variable": "AIRFLOW_LABEL_STUDIO_PROJECT_ID"
+    },
+    {
+      "type": "text",
+      "label": "MLflow tracking URL",
+      "default": "http://mlflow:5000",
+      "required": true,
+      "env_variable": "AIRFLOW_MLFLOW_TRACKING_URI"
+    },
+    {
+      "type": "text",
+      "label": "MLflow experiment",
+      "default": "Rassy Airflow",
+      "required": true,
+      "env_variable": "AIRFLOW_MLFLOW_EXPERIMENT_NAME"
     }
   ],
   "supported_architectures": [
@@ -40,5 +100,5 @@
   ],
   "no_gui": false,
   "created_at": 1774649000000,
-  "updated_at": 1797997513035
+  "updated_at": 1798028280524
 }
