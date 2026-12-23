@@ -10,7 +10,7 @@ Private Label Studio workspace for pairwise RI response review and human quality
 
 ## RI review workflow
 
-- The **RI Response Quality Lab** compares two candidate answers, collects preference and quality ratings, and records issue categories.
+- The **RI Response Quality Lab** compares two candidate answers, collects preference and separate quality ratings, and records candidate-specific issue categories.
 - The connected model backend uses the scoped `rassy-utility` alias. Reviewers can ask RI for a third draft from the task screen.
 - Synthetic seed tasks are included so the project can be used before any private dataset is imported.
 - The Airflow export sends task IDs, model aliases, run IDs, categorical labels, and ratings to W&B. It omits prompts, answers, corrections, and reviewer notes.

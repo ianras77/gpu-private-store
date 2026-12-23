@@ -227,9 +227,9 @@ def labelstudio_review_labels_to_wandb():
                     value = item.get("value") or {}
                     if name == "preferred":
                         values[name] = (value.get("choices") or [""])[0]
-                    elif name in {"helpfulness", "factuality"}:
+                    elif name in {"helpfulness_a", "factuality_a", "helpfulness_b", "factuality_b"}:
                         values[name] = (value.get("rating") or [None])[0]
-                    elif name == "issues":
+                    elif name in {"issues_a", "issues_b"}:
                         values[name] = ",".join(sorted(value.get("choices") or []))
                 data = task_data.get("data") or {}
                 rows.append(
@@ -238,9 +238,12 @@ def labelstudio_review_labels_to_wandb():
                         str(data.get("model_alias", ""))[:80],
                         str(data.get("run_id", ""))[:80],
                         values.get("preferred", ""),
-                        values.get("helpfulness"),
-                        values.get("factuality"),
-                        values.get("issues", ""),
+                        values.get("helpfulness_a"),
+                        values.get("factuality_a"),
+                        values.get("helpfulness_b"),
+                        values.get("factuality_b"),
+                        values.get("issues_a", ""),
+                        values.get("issues_b", ""),
                     ]
                 )
 
@@ -258,9 +261,12 @@ def labelstudio_review_labels_to_wandb():
                 "model_alias",
                 "run_id",
                 "preferred",
-                "helpfulness",
-                "factuality",
-                "issues",
+                "helpfulness_a",
+                "factuality_a",
+                "helpfulness_b",
+                "factuality_b",
+                "issues_a",
+                "issues_b",
             ],
             data=rows,
         )

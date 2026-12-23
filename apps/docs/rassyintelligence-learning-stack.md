@@ -79,7 +79,7 @@ All three clients use the same RI base URL with separate app-scoped keys. Their 
 
 ### Label Studio
 
-The **RI Response Quality Lab** project uses a pairwise review form. Reviewers choose A, B, Tie, or Both poor; rate helpfulness and factuality; mark common issue types; and can write a corrected answer or private review note. The **Ask RI for a third draft** box uses the bundled model backend at `http://label-studio-ml:9090` with the `rassy-utility` alias. Treat model suggestions as drafts and make the human label the source of truth.
+The **RI Response Quality Lab** project uses a pairwise review form. Reviewers choose A, B, Tie, or Both poor; score helpfulness and factuality for each candidate; mark candidate-specific issue types; and can write a corrected answer or private review note. The **Ask RI for a third draft** box uses the bundled model backend at `http://label-studio-ml:9090` with the `rassy-utility` alias. Treat model suggestions as drafts and make the human label the source of truth.
 
 For a useful first pass, review the four synthetic seed tasks and record why one candidate is better. Then add an explicitly approved dataset through the Label Studio project import screen. Keep source material and personal data out of W&B exports unless you deliberately change the Airflow export policy.
 

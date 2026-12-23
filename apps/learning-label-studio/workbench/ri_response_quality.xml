@@ -16,7 +16,7 @@
 
   <View className="review-section">
     <Header value="Which answer should RI prefer?" />
-    <Choices name="preferred" toName="prompt_object" choice="single" showInline="true" required="true">
+    <Choices name="preferred" toName="response_a" choice="single" showInline="true" required="true">
       <Choice value="A" />
       <Choice value="B" />
       <Choice value="Tie" />
@@ -24,11 +24,25 @@
     </Choices>
 
     <Header value="Rate each answer" />
-    <Rating name="helpfulness" toName="prompt_object" maxRating="5" required="true" />
-    <Rating name="factuality" toName="prompt_object" maxRating="5" required="true" />
+    <Header value="Candidate A" />
+    <Rating name="helpfulness_a" toName="response_a" maxRating="5" required="true" />
+    <Rating name="factuality_a" toName="response_a" maxRating="5" required="true" />
+    <Header value="Candidate B" />
+    <Rating name="helpfulness_b" toName="response_b" maxRating="5" required="true" />
+    <Rating name="factuality_b" toName="response_b" maxRating="5" required="true" />
 
-    <Header value="What needs attention?" />
-    <Choices name="issues" toName="prompt_object" choice="multiple" showInline="true">
+    <Header value="Issues in candidate A" />
+    <Choices name="issues_a" toName="response_a" choice="multiple" showInline="true">
+      <Choice value="Unsupported claim" />
+      <Choice value="Missed context" />
+      <Choice value="Instruction missed" />
+      <Choice value="Incomplete" />
+      <Choice value="Too verbose" />
+      <Choice value="Unsafe or overconfident" />
+      <Choice value="No issue" />
+    </Choices>
+    <Header value="Issues in candidate B" />
+    <Choices name="issues_b" toName="response_b" choice="multiple" showInline="true">
       <Choice value="Unsupported claim" />
       <Choice value="Missed context" />
       <Choice value="Instruction missed" />
