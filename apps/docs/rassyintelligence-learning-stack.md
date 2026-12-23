@@ -50,6 +50,7 @@ All three clients use the same RI base URL with separate app-scoped keys. Their 
 
 - RustFS S3 API: `http://minio:9000` from the shared Runtipi app network; `http://192.168.1.162:3225` from LAN clients. The current buckets are `books`, `mlflow`, and `vector-ingest`.
 - MLflow tracking: `http://mlflow:5000` from workflow containers; `http://192.168.1.162:3221` from the LAN. The server uses Basic Auth and stores artifacts in the RustFS `mlflow` bucket.
+- Airflow tracking access uses the separate MLflow user `rassy_airflow`, with `EDIT` on the dedicated `Rassy Airflow` experiment; the MLflow admin account is not shared with Airflow.
 - Tika extraction: `http://tika:9998` from workflow containers; `http://192.168.1.162:8088` from the LAN.
 - Qdrant: `http://192.168.1.162:3223` from Langflow or Airflow containers. It is a separate Compose stack, has no Runtipi app row, and currently has no collections.
 
