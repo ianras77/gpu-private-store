@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "learning-mlflow",
   "description": "MLflow experiment tracking for RassyIntelligence-powered workflows. Point client libraries at this server to record metrics, artifacts, and model evaluations.",
-  "tipi_version": 6,
+  "tipi_version": 7,
   "version": "3.19.0",
   "categories": [
     "ai",
